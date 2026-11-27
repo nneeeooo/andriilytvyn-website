@@ -2,4 +2,4 @@
 export const hoverLift = "transition-transform duration-200 hover:-translate-y-1";
 
 /** Hover grow for round icon buttons. */
-export const hoverGrow = "transition-transform duration-200 hover:scale-105";
+export const hoverGrow = "transition-transform duration-200 hover:scale-110";
