@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { preload } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { SideActions, SortButton } from "./round-button";
 import { ScrollCorners } from "./scroll-corners";
@@ -25,7 +26,7 @@ export function CreoGrid({ creos }: { creos: CreosQueryResult }) {
                   .filter((_, i) => i % 3 === col)
                   .map((creo) => (
                     <li key={creo._id}>
-                      <CreoMedia creo={creo} />
+                      <CreoMedia creo={creo} priority={sorted.indexOf(creo) < 3} />
                     </li>
                   ))}
               </ul>
@@ -45,7 +46,7 @@ export function CreoGrid({ creos }: { creos: CreosQueryResult }) {
 }
 
 /** Clicking a creo opens it in a larger overlay: the video if it has a Vimeo link, else the image. */
-function CreoMedia({ creo }: { creo: CreosQueryResult[number] }) {
+function CreoMedia({ creo, priority }: { creo: CreosQueryResult[number]; priority: boolean }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const src = vimeoSrc(creo.vimeo);
@@ -54,6 +55,13 @@ function CreoMedia({ creo }: { creo: CreosQueryResult[number] }) {
 
   const ratio = `${width} / ${height}`;
   const fit = `min(90vw, calc(90vh * ${width} / ${height}))`;
+
+  /** Warm the cache with the overlay-size image so opening it is instant. */
+  function preloadFull() {
+    if (src || !creo.image) return;
+    const { props } = getImageProps({ src: creo.image, alt: "", width, height, sizes: "90vw" });
+    preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: "90vw" });
+  }
 
   useEffect(() => {
     if (open) dialog.current?.showModal();
@@ -66,6 +74,7 @@ function CreoMedia({ creo }: { creo: CreosQueryResult[number] }) {
       width={width}
       height={height}
       sizes="22rem"
+      priority={priority}
       className="h-auto w-full rounded-xl"
     />
   );
@@ -75,6 +84,8 @@ function CreoMedia({ creo }: { creo: CreosQueryResult[number] }) {
         type="button"
         aria-label={`${src ? "Play" : "View"} ${creo.title ?? (src ? "video" : "image")}`}
         onClick={() => setOpen(true)}
+        onPointerEnter={preloadFull}
+        onFocus={preloadFull}
         className="block w-full cursor-pointer"
       >
         {image}
