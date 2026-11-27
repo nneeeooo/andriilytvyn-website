@@ -17,8 +17,8 @@ export function PageShell({ children }: { children: React.ReactNode }) {
         <div className="px-18">
           <Header />
         </div>
-        {/* -mx-1 px-1: widen the clip box so the round buttons at the column edge can grow on hover. */}
-        <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 [scrollbar-width:none]">
+        {/* -mx-2 px-2: widen the clip box so the round buttons at the column edge can grow on hover. */}
+        <div className="-mx-2 min-h-0 flex-1 overflow-y-auto px-2 [scrollbar-width:none]">
           <div className="flex min-h-full flex-col px-18 pt-1">
             <main className="flex flex-1 flex-col">{children}</main>
             <Footer />

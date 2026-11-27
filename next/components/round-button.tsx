@@ -47,7 +47,7 @@ export function RoundButton({ icon, label, active = false, flip = false, onClick
       title={label}
       aria-pressed={onClick ? active : undefined}
       onClick={onClick}
-      className={`flex size-14 cursor-pointer items-center justify-center rounded-[4rem] ${hoverGrow} ${active ? "bg-white text-[#192a58]" : "bg-[#1b2e60] text-white"}`}
+      className={`flex cursor-pointer items-center justify-center rounded-[4rem] p-[1.0625rem] ${hoverGrow} ${active ? "bg-white text-[#192a58]" : "bg-[#1b2e60] text-white"}`}
     >
       <MaskIcon src={icon} size={24} className={flip ? "-scale-y-100" : ""} />
     </button>
