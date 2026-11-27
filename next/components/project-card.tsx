@@ -1,3 +1,4 @@
+import { hoverLift } from "./hover";
 import Image from "next/image";
 import type { Project } from "@/content/projects";
 import { ButtonLink } from "./button-link";
@@ -7,7 +8,9 @@ const linkIcons = { Website: "/icons/website.svg", GitHub: "/icons/github.svg" }
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex items-stretch gap-7 overflow-hidden rounded-2xl bg-[#192a58]">
+    <article
+      className={`flex items-stretch gap-7 overflow-hidden rounded-2xl bg-[#192a58] ${hoverLift}`}
+    >
       <Image
         src={project.cover}
         alt=""

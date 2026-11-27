@@ -1,3 +1,4 @@
+import { hoverLift } from "./hover";
 import Link from "next/link";
 import { CreoGrid } from "./creo-grid";
 import { MaskIcon } from "./mask-icon";
@@ -7,13 +8,13 @@ export const categories = [
     slug: "ai-video",
     label: "AI video",
     icon: "/icons/ai-video.svg",
-    // Newest first.
-    items: [
+    // Newest first. TEMP: repeated 4x to test scrolling.
+    items: Array.from({ length: 4 }, () => [
       "/portfolio/creo-4.jpg",
       "/portfolio/creo-5.jpg",
       "/portfolio/creo-2.png",
       "/portfolio/creo-6.jpg",
-    ],
+    ]).flat(),
   },
   { slug: "static-creo", label: "Static creo", icon: "/icons/static-creo.svg", items: [] },
   { slug: "ai-images", label: "AI images", icon: "/icons/ai-images.svg", items: [] },
@@ -27,7 +28,7 @@ export function Portfolio({ category }: { category: CategorySlug }) {
 
   return (
     <div className="relative grid grid-cols-[15.4rem_1fr] items-start gap-4">
-      <nav className="flex flex-col gap-4">
+      <nav className="sticky top-0 flex flex-col gap-4">
         {categories.map((c) => {
           const isActive = c.slug === current.slug;
           return (
@@ -35,7 +36,7 @@ export function Portfolio({ category }: { category: CategorySlug }) {
               key={c.slug}
               href={`/portfolio/${c.slug}`}
               aria-current={isActive ? "page" : undefined}
-              className={`flex items-center gap-2.5 rounded-2xl px-6 pt-3.5 pb-4 text-2xl leading-6 font-semibold ${isActive ? "bg-white text-[#192a58]" : "bg-[#192a58] text-white"}`}
+              className={`flex items-center gap-2.5 rounded-2xl px-6 pt-3.5 pb-4 text-2xl leading-6 font-semibold ${hoverLift} ${isActive ? "bg-white text-[#192a58]" : "bg-[#192a58] text-white"}`}
             >
               <MaskIcon src={c.icon} size={32} />
               {c.label}

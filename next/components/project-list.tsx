@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Project } from "@/content/projects";
 import { ProjectCard } from "./project-card";
 import { RoundButton, SideActions, SortButton } from "./round-button";
+import { ScrollCorners } from "./scroll-corners";
 
 /** `projects` come newest first. */
 export function ProjectList({ projects }: { projects: Project[] }) {
@@ -12,6 +13,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 
   return (
     <div className="relative">
+      <ScrollCorners edge="top" radius="1rem" />
       <ul className="flex flex-col gap-4">
         {sorted.map((project) => (
           <li key={project.slug}>
@@ -19,6 +21,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
           </li>
         ))}
       </ul>
+      <ScrollCorners edge="bottom" radius="1rem" />
 
       <SideActions>
         <RoundButton icon="/icons/search.svg" label="Search" />

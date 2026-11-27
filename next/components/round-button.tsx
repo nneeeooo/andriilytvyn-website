@@ -1,8 +1,13 @@
+import { hoverGrow } from "./hover";
 import { MaskIcon } from "./mask-icon";
 
-/** Column of round action buttons that sits just right of the content column. */
+/** Column of round action buttons just right of the content; stays in view while the page scrolls. */
 export function SideActions({ children }: { children: React.ReactNode }) {
-  return <div className="absolute top-0 left-full ml-4 flex flex-col gap-4">{children}</div>;
+  return (
+    <div className="absolute inset-y-0 left-full ml-4">
+      <div className="sticky top-0 flex flex-col gap-4">{children}</div>
+    </div>
+  );
 }
 
 type Props = {
@@ -42,7 +47,7 @@ export function RoundButton({ icon, label, active = false, flip = false, onClick
       title={label}
       aria-pressed={onClick ? active : undefined}
       onClick={onClick}
-      className={`flex size-14 cursor-pointer items-center justify-center rounded-[4rem] ${active ? "bg-white text-[#192a58]" : "bg-[#1b2e60] text-white"}`}
+      className={`flex size-14 cursor-pointer items-center justify-center rounded-[4rem] ${hoverGrow} ${active ? "bg-white text-[#192a58]" : "bg-[#1b2e60] text-white"}`}
     >
       <MaskIcon src={icon} size={24} className={flip ? "-scale-y-100" : ""} />
     </button>

@@ -1,7 +1,10 @@
 import { Footer } from "./footer";
 import { Header, type NavSection } from "./header";
 
-/** Starry background + fixed 1440px (90rem) column with header on top and footer at the bottom. */
+/**
+ * Starry background + fixed 1440px (90rem) column. Header stays on top; everything below it
+ * (page content + footer) scrolls in one area, with the footer pushed to the bottom when content is short.
+ */
 export function PageShell({
   active,
   children,
@@ -15,10 +18,16 @@ export function PageShell({
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[url(/images/stars.jpg)] bg-size-[41.25rem_55rem] bg-top-left opacity-10"
       />
-      <div className="relative mx-auto flex min-h-[67.5rem] w-[90rem] shrink-0 flex-col px-18">
-        <Header active={active} />
-        <main className="flex flex-1 flex-col">{children}</main>
-        <Footer />
+      <div className="relative mx-auto flex h-screen min-h-[67.5rem] w-[90rem] shrink-0 flex-col">
+        <div className="px-18">
+          <Header active={active} />
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
+          <div className="flex min-h-full flex-col px-18">
+            <main className="flex flex-1 flex-col">{children}</main>
+            <Footer />
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { hoverLift } from "./hover";
 import Image from "next/image";
 import type { Post } from "@/content/posts";
 import { RemImage } from "./rem-image";
@@ -11,7 +12,9 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
 
 export function PostCard({ post }: { post: Post }) {
   return (
-    <article className="flex flex-col gap-7 overflow-hidden rounded-2xl bg-[#192a58]">
+    <article
+      className={`flex flex-col gap-7 overflow-hidden rounded-2xl bg-[#192a58] ${hoverLift}`}
+    >
       <Image
         src={post.cover}
         alt=""

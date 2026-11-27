@@ -1,3 +1,4 @@
+import { hoverLift } from "./hover";
 import Link from "next/link";
 import { RemImage } from "./rem-image";
 
@@ -16,7 +17,7 @@ type Props = {
 };
 
 export function ButtonLink({ href, icon, iconSize, variant, children }: Props) {
-  const className = `flex w-fit items-center rounded-2xl px-6 pt-3.5 pb-4 text-2xl leading-6 font-semibold ${variants[variant]}`;
+  const className = `flex w-fit items-center rounded-2xl px-6 pt-3.5 pb-4 text-2xl leading-6 font-semibold ${hoverLift} ${variants[variant]}`;
   const content = (
     <>
       <RemImage src={icon} w={iconSize} />

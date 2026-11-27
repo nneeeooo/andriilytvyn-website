@@ -1,3 +1,4 @@
+import { hoverLift } from "./hover";
 import Link from "next/link";
 import { RemImage } from "./rem-image";
 
@@ -22,7 +23,7 @@ const nav: { id: NavSection; label: string; icon: string; activeIcon?: string }[
 export function Header({ active }: { active?: NavSection }) {
   return (
     <header className="flex items-start justify-between py-16">
-      <Link href="/" className="flex">
+      <Link href="/" className={`flex ${hoverLift}`}>
         <RemImage src="/logo.svg" alt="Andrii Lytvyn" w={287} h={29} priority />
       </Link>
       <nav className="flex items-center gap-12">
@@ -33,7 +34,7 @@ export function Header({ active }: { active?: NavSection }) {
               key={item.id}
               href={`/${item.id}`}
               aria-current={isActive ? "page" : undefined}
-              className={`flex items-center gap-3 text-2xl font-medium ${isActive ? "text-[#f8f8f8]" : "text-[#f8f8f8]/70"}`}
+              className={`flex items-center gap-3 text-2xl font-medium ${hoverLift} ${isActive ? "text-[#f8f8f8]" : "text-[#f8f8f8]/70"}`}
             >
               <RemImage src={(isActive && item.activeIcon) || item.icon} w={32} />
               {item.label}
