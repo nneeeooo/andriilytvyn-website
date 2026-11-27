@@ -27,3 +27,12 @@ export const posts: Post[] = [
     cover: "/blog/cover-stars.jpg",
   },
 ];
+
+// TEMP: clones with spread-out dates to test scrolling and sort order.
+posts.push(
+  ...Array.from({ length: 9 }, (_, i) => ({
+    ...posts[i % 3],
+    slug: `${posts[i % 3].slug}-clone-${i + 1}`,
+    date: `2026-${String(10 - Math.floor(i / 3)).padStart(2, "0")}-${String(20 - i).padStart(2, "0")}`,
+  })),
+);

@@ -33,3 +33,11 @@ export const projects: Project[] = [
     link: { label: "GitHub", href: "https://github.com/nneeeooo/nneeeooo-website" },
   },
 ];
+
+// TEMP: clones to test scrolling.
+projects.push(
+  ...Array.from({ length: 4 }, (_, i) => ({
+    ...projects[i % 2],
+    slug: `${projects[i % 2].slug}-clone-${i + 1}`,
+  })),
+);
