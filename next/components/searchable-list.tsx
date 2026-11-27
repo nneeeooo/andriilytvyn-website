@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { RoundButton, SideActions, SortButton } from "./round-button";
-import { ScrollCorners } from "./scroll-corners";
+import { pageBackground, ScrollCorners } from "./scroll-corners";
 import { SearchBar } from "./search-bar";
 import { useUrlQuery } from "./use-url-query";
 
@@ -56,12 +56,29 @@ function ListView<T>({
   return (
     <div className="relative">
       <ScrollCorners edge="top" radius="1rem" />
-      <SearchBar
-        open={searchOpen}
-        value={query}
-        onChange={(v) => setQuery?.(v)}
-        focusWhenOpened={openedByClick}
-      />
+      {/* Open search stays pinned under the header; its backdrop (page background, reaching up over
+          the 0.25rem lift gap) hides items scrolling under it, and a second set of corners rounds
+          the list edge right below the bar. */}
+      <div
+        className={`sticky top-1 z-20 flow-root ${
+          searchOpen
+            ? "before:absolute before:inset-x-0 before:-top-1 before:bottom-0 before:-z-10 before:[background:var(--page-bg)]"
+            : ""
+        }`}
+        style={{ "--page-bg": pageBackground } as React.CSSProperties}
+      >
+        <SearchBar
+          open={searchOpen}
+          value={query}
+          onChange={(v) => setQuery?.(v)}
+          focusWhenOpened={openedByClick}
+        />
+        {searchOpen && (
+          <div className="relative top-1">
+            <ScrollCorners edge="top" radius="1rem" />
+          </div>
+        )}
+      </div>
       {visible.length > 0 ? (
         children(visible)
       ) : (

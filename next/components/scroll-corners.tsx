@@ -8,7 +8,7 @@
  */
 
 // Same look as PageShell: #223a77 with the star texture at 10% opacity.
-const pageBackground =
+export const pageBackground =
   "linear-gradient(rgb(34 58 119 / 0.9), rgb(34 58 119 / 0.9)), url(/images/stars.jpg) top left / 41.25rem 55rem fixed";
 
 const corners = {
