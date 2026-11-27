@@ -12,7 +12,8 @@
     "build": "bun --filter '*' build",
     "lint": "oxlint",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "typegen": "bun --filter @nneeeooo/studio typegen"
   },
   "devDependencies": {
     "oxfmt": "^0.80.0",

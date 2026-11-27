@@ -18,23 +18,32 @@ Add a dependency to one package: `bun add <pkg> --cwd next` (or `--cwd sanity`).
 
 Installed now:
 
-| Layer                     | Choice                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| Runtime / package manager | Bun (`bun add`, `bun run`; never npm/yarn/pnpm for installs)                         |
-| Framework                 | Next.js 16 App Router, React 19 (Server Components by default)                       |
-| Language                  | TypeScript, strict                                                                   |
-| Styling                   | Tailwind CSS v4                                                                      |
-| Lint                      | oxlint (`.oxlintrc.json`: typescript, unicorn, oxc, react, jsx-a11y, nextjs, import) |
-| Format                    | oxfmt (`.oxfmtrc.json`, defaults)                                                    |
-| CMS                       | Sanity Studio v6 (`sanity/`): schemas `profile`, `post`, `project`; `@sanity/vision` |
+| Layer                     | Choice                                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Runtime / package manager | Bun (`bun add`, `bun run`; never npm/yarn/pnpm for installs)                                              |
+| Framework                 | Next.js 16 App Router, React 19 (Server Components by default)                                            |
+| Language                  | TypeScript, strict                                                                                        |
+| Styling                   | Tailwind CSS v4                                                                                           |
+| Lint                      | oxlint (`.oxlintrc.json`: typescript, unicorn, oxc, react, jsx-a11y, nextjs, import)                      |
+| Format                    | oxfmt (`.oxfmtrc.json`, defaults)                                                                         |
+| CMS                       | Sanity Studio v6 (`sanity/`): schemas `profile` (singleton), `creo`, `post`, `project`, `tool`            |
+| CMS in web                | `next-sanity` client + GROQ in `next/sanity/queries.ts`, typed by Sanity TypeGen (`next/sanity/types.ts`) |
+| Images                    | Sanity CDN via global `next/image` loader `next/sanity/image-loader.ts`; icons/logos `unoptimized`        |
+
+All content (profile, tool logos, creos, posts, projects) comes from Sanity. `next/public` holds only UI assets
+(icons, logo, background, pig). Portfolio category list lives in code (`components/portfolio.tsx`) and must match the
+`creo.category` options in `sanity/schemaTypes/creo.ts`.
+
+Data flow: `sanityFetch()` (`next/sanity/fetch.ts`) = `'use cache'` + `cacheTag("sanity")` + `cacheLife("max")`.
+Sanity webhook -> `POST /api/revalidate` (needs `SANITY_REVALIDATE_SECRET`, see `next/.env.example`) -> `revalidateTag("sanity", "max")`.
+In `next dev`, cached queries survive edits in the Studio until the dev server restarts or the webhook fires.
 
 Planned, not installed yet:
 
 | Layer      | Choice                                                                                             |
 | ---------- | -------------------------------------------------------------------------------------------------- |
 | Hosting    | Vercel Hobby                                                                                       |
-| CMS in web | Sanity Free plan; site reads it via `next-sanity`, Sanity TypeGen, `@portabletext/react`           |
-| Images     | `@sanity/image-url` + custom `next/image` loader                                                   |
+| Post pages | `@portabletext/react` for `post.body`                                                              |
 | Video      | Vimeo embeds, 9:16                                                                                 |
 | Typography | `@tailwindcss/typography`; code blocks with `@sanity/code-input` + `shiki`                         |
 | Analytics  | GA4 via `@next/third-parties/google` + consent banner (Consent Mode v2)                            |
@@ -51,6 +60,7 @@ Run from the repo root:
 - `bun run lint`: oxlint
 - `bun run format`: oxfmt, writes files
 - `bun run format:check`: oxfmt, check only
+- `bun run typegen`: re-extract the Sanity schema and regenerate `next/sanity/types.ts` (run after changing schemas or queries)
 
 ## Rules (free-tier limits)
 
