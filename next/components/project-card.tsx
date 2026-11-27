@@ -25,11 +25,11 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-1 flex-col justify-center gap-6 py-7.5 pr-8">
         <div className="flex flex-col gap-3 text-2xl leading-7">
           <h2 className="font-semibold text-white">{project.title}</h2>
-          <div className="line-clamp-3 font-medium text-white/50">
-            {project.description?.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
+          {/* One text block (lines kept via pre-line) so line-clamp can end the 3rd line with "…";
+              separate <p> blocks get cut without it. */}
+          <p className="line-clamp-3 font-medium whitespace-pre-line text-white/50">
+            {project.description?.join("\n")}
+          </p>
         </div>
         <ToolList tools={project.tools ?? []} />
         {project.link?.url && project.link.label && (
