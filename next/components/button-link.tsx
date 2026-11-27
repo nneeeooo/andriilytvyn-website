@@ -2,8 +2,9 @@ import Link from "next/link";
 import { RemImage } from "./rem-image";
 
 const variants = {
-  dark: "bg-[#192a58] text-[#f8f8f8]",
-  light: "bg-[#f8f8f8] text-[#213973]",
+  dark: "gap-4 bg-[#192a58] text-[#f8f8f8]",
+  light: "gap-4 bg-[#f8f8f8] text-[#213973]",
+  card: "gap-2.5 bg-[#f8f8f8] text-[#0e1730]",
 };
 
 type Props = {
@@ -15,7 +16,7 @@ type Props = {
 };
 
 export function ButtonLink({ href, icon, iconSize, variant, children }: Props) {
-  const className = `flex items-center gap-4 rounded-2xl px-6 pt-3.5 pb-4 text-2xl leading-6 font-semibold ${variants[variant]}`;
+  const className = `flex w-fit items-center rounded-2xl px-6 pt-3.5 pb-4 text-2xl leading-6 font-semibold ${variants[variant]}`;
   const content = (
     <>
       <RemImage src={icon} w={iconSize} />
