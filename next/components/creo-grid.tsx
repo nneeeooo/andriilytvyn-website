@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { MaskIcon } from "./mask-icon";
+import { SideActions, SortButton } from "./round-button";
 
 /** Creo grid with the round sort-order toggle. `items` come newest first. */
 export function CreoGrid({ items }: { items: readonly string[] }) {
@@ -30,16 +30,9 @@ export function CreoGrid({ items }: { items: readonly string[] }) {
         <p className="pt-3.5 text-2xl leading-6 text-white/50">Coming soon.</p>
       )}
 
-      <button
-        type="button"
-        aria-label={oldestFirst ? "Sorted oldest first" : "Sorted newest first"}
-        aria-pressed={oldestFirst}
-        title={oldestFirst ? "Oldest first" : "Newest first"}
-        onClick={() => setOldestFirst((v) => !v)}
-        className={`absolute top-0 left-full ml-4 flex size-14 cursor-pointer items-center justify-center rounded-[4rem] ${oldestFirst ? "bg-white text-[#192a58]" : "bg-[#1b2e60] text-white"}`}
-      >
-        <MaskIcon src="/icons/sort.svg" size={24} className={oldestFirst ? "-scale-y-100" : ""} />
-      </button>
+      <SideActions>
+        <SortButton oldestFirst={oldestFirst} onToggle={() => setOldestFirst((v) => !v)} />
+      </SideActions>
     </>
   );
 }
