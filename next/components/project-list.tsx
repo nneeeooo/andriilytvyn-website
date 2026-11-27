@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { Project } from "@/content/projects";
+import type { ProjectsQueryResult } from "@/sanity/types";
 import { ProjectCard } from "./project-card";
 import { RoundButton, SideActions, SortButton } from "./round-button";
 import { ScrollCorners } from "./scroll-corners";
 
 /** `projects` come newest first. */
-export function ProjectList({ projects }: { projects: Project[] }) {
+export function ProjectList({ projects }: { projects: ProjectsQueryResult }) {
   const [oldestFirst, setOldestFirst] = useState(false);
   const sorted = oldestFirst ? projects.toReversed() : projects;
 
@@ -16,7 +16,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
       <ScrollCorners edge="top" radius="1rem" />
       <ul className="flex flex-col gap-4">
         {sorted.map((project) => (
-          <li key={project.slug}>
+          <li key={project._id}>
             <ProjectCard project={project} />
           </li>
         ))}

@@ -1,8 +1,10 @@
 import { PageShell } from "@/components/page-shell";
 import { ProjectList } from "@/components/project-list";
-import { projects } from "@/content/projects";
+import { sanityFetch } from "@/sanity/fetch";
+import { projectsQuery } from "@/sanity/queries";
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await sanityFetch(projectsQuery);
   return (
     <PageShell active="projects">
       <ProjectList projects={projects} />

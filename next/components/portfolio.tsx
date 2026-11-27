@@ -2,29 +2,22 @@ import { hoverLift } from "./hover";
 import Link from "next/link";
 import { CreoGrid } from "./creo-grid";
 import { MaskIcon } from "./mask-icon";
+import { sanityFetch } from "@/sanity/fetch";
+import { creosQuery } from "@/sanity/queries";
 
 export const categories = [
-  {
-    slug: "ai-video",
-    label: "AI video",
-    icon: "/icons/ai-video.svg",
-    // Newest first. TEMP: repeated 4x to test scrolling.
-    items: Array.from({ length: 4 }, () => [
-      "/portfolio/creo-4.jpg",
-      "/portfolio/creo-5.jpg",
-      "/portfolio/creo-2.png",
-      "/portfolio/creo-6.jpg",
-    ]).flat(),
-  },
-  { slug: "static-creo", label: "Static creo", icon: "/icons/static-creo.svg", items: [] },
-  { slug: "ai-images", label: "AI images", icon: "/icons/ai-images.svg", items: [] },
-  { slug: "print-media", label: "Print media", icon: "/icons/print-media.svg", items: [] },
-] as const satisfies { slug: string; label: string; icon: string; items: readonly string[] }[];
+  { slug: "ai-video", label: "AI video", icon: "/icons/ai-video.svg" },
+  { slug: "static-creo", label: "Static creo", icon: "/icons/static-creo.svg" },
+  { slug: "ai-images", label: "AI images", icon: "/icons/ai-images.svg" },
+  { slug: "print-media", label: "Print media", icon: "/icons/print-media.svg" },
+] as const satisfies { slug: string; label: string; icon: string }[];
 
 export type CategorySlug = (typeof categories)[number]["slug"];
 
-export function Portfolio({ category }: { category: CategorySlug }) {
+/** Category list matches the `creo.category` options in the Sanity schema. */
+export async function Portfolio({ category }: { category: CategorySlug }) {
   const current = categories.find((c) => c.slug === category) ?? categories[0];
+  const creos = await sanityFetch(creosQuery, { category: current.slug });
 
   return (
     <div className="relative grid grid-cols-[15.4rem_1fr] items-start gap-4">
@@ -45,7 +38,7 @@ export function Portfolio({ category }: { category: CategorySlug }) {
         })}
       </nav>
 
-      <CreoGrid key={current.slug} items={current.items} />
+      <CreoGrid key={current.slug} creos={creos} />
     </div>
   );
 }

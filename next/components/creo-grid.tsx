@@ -5,11 +5,12 @@ import Image from "next/image";
 import { useState } from "react";
 import { SideActions, SortButton } from "./round-button";
 import { ScrollCorners } from "./scroll-corners";
+import type { CreosQueryResult } from "@/sanity/types";
 
-/** Creo grid with the round sort-order toggle. `items` come newest first. */
-export function CreoGrid({ items }: { items: readonly string[] }) {
+/** Creo grid with the round sort-order toggle. `creos` come newest first. */
+export function CreoGrid({ creos }: { creos: CreosQueryResult }) {
   const [oldestFirst, setOldestFirst] = useState(false);
-  const sorted = oldestFirst ? items.toReversed() : items;
+  const sorted = oldestFirst ? creos.toReversed() : creos;
 
   return (
     <>
@@ -17,11 +18,11 @@ export function CreoGrid({ items }: { items: readonly string[] }) {
         <div>
           <ScrollCorners edge="top" radius="0.75rem" />
           <ul className="grid grid-cols-3 gap-4">
-            {sorted.map((src, i) => (
-              <li key={`${i}-${src}`} className={hoverLift}>
+            {sorted.map((creo) => (
+              <li key={creo._id} className={hoverLift}>
                 <Image
-                  src={src}
-                  alt=""
+                  src={creo.image ?? ""}
+                  alt={creo.title ?? ""}
                   width={1080}
                   height={1920}
                   sizes="22rem"
