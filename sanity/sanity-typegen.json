@@ -1,0 +1,5 @@
+{
+  "path": "../next/sanity/**/*.ts",
+  "schema": "schema.json",
+  "generates": "../next/sanity/types.ts"
+}

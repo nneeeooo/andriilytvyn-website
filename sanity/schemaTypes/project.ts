@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const project = defineType({
   name: "project",
@@ -12,14 +12,41 @@ export const project = defineType({
       options: { source: "title" },
       validation: (rule) => rule.required(),
     }),
-    defineField({ name: "summary", type: "text", rows: 3 }),
-    defineField({ name: "cover", type: "image", options: { hotspot: true } }),
+    defineField({ name: "publishedAt", type: "datetime", validation: (rule) => rule.required() }),
     defineField({
-      name: "vimeoUrl",
-      title: "Vimeo URL (9:16)",
-      type: "url",
-      validation: (rule) => rule.uri({ scheme: ["https"] }),
+      name: "description",
+      type: "array",
+      description: "One item per paragraph.",
+      of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
-    defineField({ name: "body", type: "array", of: [{ type: "block" }, { type: "image" }] }),
+    defineField({
+      name: "cover",
+      type: "image",
+      description: "4:3.",
+      options: { hotspot: true },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "tools",
+      type: "array",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "tool" }] })],
+    }),
+    defineField({
+      name: "link",
+      type: "object",
+      fields: [
+        defineField({
+          name: "label",
+          type: "string",
+          options: { list: ["Website", "GitHub"], layout: "radio" },
+          validation: (rule) => rule.required(),
+        }),
+        defineField({ name: "url", type: "url", validation: (rule) => rule.required() }),
+      ],
+    }),
   ],
+  orderings: [
+    { title: "Newest", name: "publishedAtDesc", by: [{ field: "publishedAt", direction: "desc" }] },
+  ],
+  preview: { select: { title: "title", media: "cover" } },
 });

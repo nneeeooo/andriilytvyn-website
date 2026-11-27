@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const profile = defineType({
   name: "profile",
@@ -6,20 +6,38 @@ export const profile = defineType({
   type: "document",
   fields: [
     defineField({ name: "name", type: "string", validation: (rule) => rule.required() }),
-    defineField({ name: "headline", type: "string" }),
-    defineField({ name: "avatar", type: "image", options: { hotspot: true } }),
-    defineField({ name: "bio", type: "array", of: [{ type: "block" }] }),
     defineField({
-      name: "links",
+      name: "bio",
+      type: "array",
+      description: "Home page intro, one item per paragraph.",
+      of: [defineArrayMember({ type: "text", rows: 3 })],
+      validation: (rule) => rule.required().min(1),
+    }),
+    defineField({ name: "linkedin", title: "LinkedIn URL", type: "url" }),
+    defineField({
+      name: "resume",
+      title: "Resume (PDF)",
+      type: "file",
+      options: { accept: ".pdf" },
+    }),
+    defineField({
+      name: "toolGroups",
+      title: "Tool groups",
       type: "array",
       of: [
-        {
+        defineArrayMember({
           type: "object",
+          name: "toolGroup",
           fields: [
-            defineField({ name: "label", type: "string", validation: (rule) => rule.required() }),
-            defineField({ name: "url", type: "url", validation: (rule) => rule.required() }),
+            defineField({ name: "title", type: "string", validation: (rule) => rule.required() }),
+            defineField({
+              name: "tools",
+              type: "array",
+              of: [defineArrayMember({ type: "reference", to: [{ type: "tool" }] })],
+            }),
           ],
-        },
+          preview: { select: { title: "title" } },
+        }),
       ],
     }),
   ],
