@@ -1,16 +1,18 @@
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
 # nneeeooo-website
 
 Personal site: blog, portfolio and 9:16 videos. SSR, SEO-first.
+
+## Layout
+
+Bun workspace monorepo. Bun uses the isolated linker: each package's deps live in its own `node_modules`.
+
+| Folder    | Package            | What                                                                     |
+| --------- | ------------------ | ------------------------------------------------------------------------ |
+| `next/`   | `@nneeeooo/web`    | Next.js site. Read `next/AGENTS.md` before writing Next code             |
+| `sanity/` | `@nneeeooo/studio` | Sanity Studio. Project `5zmqw6cj`, dataset `production`, host `nneeeooo` |
+
+Lint and format config (`.oxlintrc.json`, `.oxfmtrc.json`) live at the root and cover both packages.
+Add a dependency to one package: `bun add <pkg> --cwd next` (or `--cwd sanity`).
 
 ## Stack
 
@@ -24,23 +26,28 @@ Installed now:
 | Styling                   | Tailwind CSS v4                                                                      |
 | Lint                      | oxlint (`.oxlintrc.json`: typescript, unicorn, oxc, react, jsx-a11y, nextjs, import) |
 | Format                    | oxfmt (`.oxfmtrc.json`, defaults)                                                    |
+| CMS                       | Sanity Studio v6 (`sanity/`): schemas `profile`, `post`, `project`; `@sanity/vision` |
 
 Planned, not installed yet:
 
-| Layer      | Choice                                                                                               |
-| ---------- | ---------------------------------------------------------------------------------------------------- |
-| Hosting    | Vercel Hobby                                                                                         |
-| CMS        | Sanity Free (blog posts, projects, profile) via `next-sanity`, Sanity TypeGen, `@portabletext/react` |
-| Images     | `@sanity/image-url` + custom `next/image` loader                                                     |
-| Video      | Vimeo embeds, 9:16                                                                                   |
-| Typography | `@tailwindcss/typography`; code blocks with `@sanity/code-input` + `shiki`                           |
-| Analytics  | GA4 via `@next/third-parties/google` + consent banner (Consent Mode v2)                              |
-| Validation | Zod for env vars, contact form, revalidate webhook payload (not Sanity content: TypeGen covers it)   |
-| State      | No state library: RSC + `useState` + URL                                                             |
+| Layer      | Choice                                                                                             |
+| ---------- | -------------------------------------------------------------------------------------------------- |
+| Hosting    | Vercel Hobby                                                                                       |
+| CMS in web | Sanity Free plan; site reads it via `next-sanity`, Sanity TypeGen, `@portabletext/react`           |
+| Images     | `@sanity/image-url` + custom `next/image` loader                                                   |
+| Video      | Vimeo embeds, 9:16                                                                                 |
+| Typography | `@tailwindcss/typography`; code blocks with `@sanity/code-input` + `shiki`                         |
+| Analytics  | GA4 via `@next/third-parties/google` + consent banner (Consent Mode v2)                            |
+| Validation | Zod for env vars, contact form, revalidate webhook payload (not Sanity content: TypeGen covers it) |
+| State      | No state library: RSC + `useState` + URL                                                           |
 
 ## Commands
 
-- `bun run dev` / `bun run build` / `bun run start`
+Run from the repo root:
+
+- `bun run dev`: site (port 3000) and studio (port 3333) together
+- `bun run dev:web` / `bun run dev:studio`: one of them
+- `bun run build`: build both
 - `bun run lint`: oxlint
 - `bun run format`: oxfmt, writes files
 - `bun run format:check`: oxfmt, check only

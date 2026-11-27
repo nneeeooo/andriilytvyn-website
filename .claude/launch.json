@@ -1,6 +1,12 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "dev", "runtimeExecutable": "bun", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    { "name": "dev", "runtimeExecutable": "bun", "runtimeArgs": ["run", "dev:web"], "port": 3000 },
+    {
+      "name": "studio",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "dev:studio"],
+      "port": 3333
+    }
   ]
 }
