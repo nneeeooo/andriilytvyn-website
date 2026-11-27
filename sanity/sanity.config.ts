@@ -13,7 +13,16 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     // Profile is a singleton: no "create new" for it.
-    templates: (templates) => templates.filter((t) => t.schemaType !== "profile"),
+    templates: (templates) => [
+      ...templates.filter((t) => t.schemaType !== "profile"),
+      {
+        id: "creo-in-category",
+        title: "Portfolio creo",
+        schemaType: "creo",
+        parameters: [{ name: "category", type: "string" }],
+        value: ({ category }: { category: string }) => ({ category }),
+      },
+    ],
   },
   document: {
     actions: (actions, { schemaType }) =>
