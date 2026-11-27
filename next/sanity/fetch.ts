@@ -9,8 +9,9 @@ export async function sanityFetch<const Q extends string>(
 ): Promise<ClientReturn<Q>> {
   "use cache";
   cacheTag("sanity");
-  // Dev: refetch often so Studio edits show up; prod: keep until the publish webhook revalidates.
-  if (process.env.NODE_ENV === "development") cacheLife("seconds");
+  // Dev: refresh within ~1 min so Studio edits show up ("seconds" is too short: Next treats
+  // expire < 5 min as uncached and stops prerendering). Prod: keep until the publish webhook revalidates.
+  if (process.env.NODE_ENV === "development") cacheLife("minutes");
   else cacheLife("max");
   return client.fetch(query, params);
 }
