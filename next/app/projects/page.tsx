@@ -1,7 +1,11 @@
+import { PageShell } from "@/components/page-shell";
+import { ProjectList } from "@/components/project-list";
+import { projects } from "@/content/projects";
+
 export default function ProjectsPage() {
   return (
-    <main className="p-16">
-      <h1 className="text-4xl font-semibold">Projects</h1>
-    </main>
+    <PageShell active="projects">
+      <ProjectList projects={projects} />
+    </PageShell>
   );
 }

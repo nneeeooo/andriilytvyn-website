@@ -10,7 +10,12 @@ const nav: { id: NavSection; label: string; icon: string; activeIcon?: string }[
     icon: "/icons/portfolio.svg",
     activeIcon: "/icons/portfolio-active.svg",
   },
-  { id: "projects", label: "Projects", icon: "/icons/projects.svg" },
+  {
+    id: "projects",
+    label: "Projects",
+    icon: "/icons/projects.svg",
+    activeIcon: "/icons/projects-active.svg",
+  },
   { id: "blog", label: "Blog", icon: "/icons/blog.svg", activeIcon: "/icons/blog-active.svg" },
 ];
 
