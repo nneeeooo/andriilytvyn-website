@@ -1,29 +1,22 @@
 {
   "name": "nneeeooo-website",
-  "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "next",
+    "sanity"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "bun --filter '*' dev",
+    "dev:web": "bun --filter @nneeeooo/web dev",
+    "dev:studio": "bun --filter @nneeeooo/studio dev",
+    "build": "bun --filter '*' build",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
-  "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
-  },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
     "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "oxlint": "^1.95.0"
   },
   "packageManager": "bun@1.4.2",
   "ignoreScripts": [
