@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { PageShell } from "@/components/page-shell";
 import { categories, Portfolio, type CategorySlug } from "@/components/portfolio";
 
 export function generateStaticParams() {
@@ -10,11 +9,9 @@ export function generateStaticParams() {
 // Header/footer stay in the shared App Shell; only the URL-dependent part waits on params.
 export default function PortfolioCategoryPage({ params }: PageProps<"/portfolio/[category]">) {
   return (
-    <PageShell active="portfolio">
-      <Suspense>
-        <CategoryContent params={params} />
-      </Suspense>
-    </PageShell>
+    <Suspense>
+      <CategoryContent params={params} />
+    </Suspense>
   );
 }
 

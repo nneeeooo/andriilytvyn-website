@@ -1,0 +1,61 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { RemImage } from "./rem-image";
+
+const nav = [
+  {
+    id: "portfolio",
+    label: "Portfolio",
+    icon: "/icons/portfolio.svg",
+    activeIcon: "/icons/portfolio-active.svg",
+  },
+  {
+    id: "projects",
+    label: "Projects",
+    icon: "/icons/projects.svg",
+    activeIcon: "/icons/projects-active.svg",
+  },
+  { id: "blog", label: "Blog", icon: "/icons/blog.svg", activeIcon: "/icons/blog-active.svg" },
+];
+
+/** Nav with the current section (first URL segment) highlighted. */
+export function ActiveNavLinks() {
+  const section = usePathname().split("/")[1];
+  return <NavLinks active={section} />;
+}
+
+export function NavLinks({ active }: { active?: string }) {
+  return (
+    <nav className="flex items-center gap-12">
+      {nav.map((item) => {
+        const isActive = item.id === active;
+        return (
+          <Link
+            key={item.id}
+            href={`/${item.id}`}
+            aria-current={isActive ? "page" : undefined}
+            // Same lift as hoverLift, plus a color transition for the hover brighten.
+            className={`group flex items-center gap-3 text-2xl font-medium transition-[color,translate] duration-200 hover:-translate-y-1 ${isActive ? "text-[#f8f8f8]" : "text-[#f8f8f8]/70 hover:text-[#f8f8f8]"}`}
+          >
+            {/* Dimmed and bright icons stacked; they crossfade on hover and when the link becomes active. */}
+            <span className="relative flex">
+              <RemImage
+                src={item.icon}
+                w={32}
+                className={`transition-opacity duration-200 ${isActive ? "opacity-0" : "group-hover:opacity-0"}`}
+              />
+              <RemImage
+                src={item.activeIcon}
+                w={32}
+                className={`absolute inset-0 transition-opacity duration-200 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+              />
+            </span>
+            {item.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
