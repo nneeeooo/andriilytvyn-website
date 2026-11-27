@@ -21,7 +21,7 @@ export async function Portfolio({ category }: { category: CategorySlug }) {
 
   return (
     <div className="relative grid grid-cols-[15.4rem_1fr] items-start gap-4">
-      <nav className="sticky top-0 flex flex-col gap-4">
+      <nav className="sticky top-1 flex flex-col gap-4">
         {categories.map((c) => {
           const isActive = c.slug === current.slug;
           return (

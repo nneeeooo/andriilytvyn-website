@@ -22,7 +22,7 @@ const nav: { id: NavSection; label: string; icon: string; activeIcon?: string }[
 
 export function Header({ active }: { active?: NavSection }) {
   return (
-    <header className="flex items-start justify-between py-16">
+    <header className="flex items-start justify-between pt-16 pb-15">
       <Link href="/" className={`flex ${hoverLift}`}>
         <RemImage src="/logo.svg" alt="Andrii Lytvyn" w={287} h={29} priority />
       </Link>

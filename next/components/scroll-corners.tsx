@@ -3,6 +3,8 @@
  * Each corner repaints the page background (fixed to the viewport, like the real one) outside a
  * quarter circle, so items scrolling past the edge look clipped by a rounded container.
  * Use as first and last child of a `relative` list wrapper.
+ * Top corners sit 0.25rem above the list, on the scroll area edge: PageShell reserves that space so
+ * hover-lifted items (hoverLift) are not clipped.
  */
 
 // Same look as PageShell: #223a77 with the star texture at 10% opacity.
@@ -11,8 +13,8 @@ const pageBackground =
 
 const corners = {
   top: [
-    { pos: "top-0 left-0", at: "100% 100%" },
-    { pos: "top-0 right-0", at: "0% 100%" },
+    { pos: "-top-1 left-0", at: "100% 100%" },
+    { pos: "-top-1 right-0", at: "0% 100%" },
   ],
   bottom: [
     { pos: "bottom-0 left-0", at: "100% 0%" },
@@ -24,7 +26,7 @@ export function ScrollCorners({ edge, radius }: { edge: "top" | "bottom"; radius
   return (
     <div
       aria-hidden
-      className={`pointer-events-none sticky z-10 h-0 ${edge === "top" ? "top-0" : "bottom-0"}`}
+      className={`pointer-events-none sticky z-10 h-0 ${edge === "top" ? "top-1" : "bottom-0"}`}
     >
       {corners[edge].map(({ pos, at }) => (
         <span

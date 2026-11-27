@@ -23,7 +23,7 @@ export function PageShell({
           <Header active={active} />
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none]">
-          <div className="flex min-h-full flex-col px-18">
+          <div className="flex min-h-full flex-col px-18 pt-1">
             <main className="flex flex-1 flex-col">{children}</main>
             <Footer />
           </div>

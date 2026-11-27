@@ -5,7 +5,7 @@ import { MaskIcon } from "./mask-icon";
 export function SideActions({ children }: { children: React.ReactNode }) {
   return (
     <div className="absolute inset-y-0 left-full ml-4">
-      <div className="sticky top-0 flex flex-col gap-4">{children}</div>
+      <div className="sticky top-1 flex flex-col gap-4">{children}</div>
     </div>
   );
 }
