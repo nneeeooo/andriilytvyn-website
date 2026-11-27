@@ -1,7 +1,11 @@
+import { BlogList } from "@/components/blog-list";
+import { PageShell } from "@/components/page-shell";
+import { posts } from "@/content/posts";
+
 export default function BlogPage() {
   return (
-    <main className="p-16">
-      <h1 className="text-4xl font-semibold">Blog</h1>
-    </main>
+    <PageShell active="blog">
+      <BlogList posts={posts} />
+    </PageShell>
   );
 }

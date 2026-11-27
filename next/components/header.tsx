@@ -11,7 +11,7 @@ const nav: { id: NavSection; label: string; icon: string; activeIcon?: string }[
     activeIcon: "/icons/portfolio-active.svg",
   },
   { id: "projects", label: "Projects", icon: "/icons/projects.svg" },
-  { id: "blog", label: "Blog", icon: "/icons/blog.svg" },
+  { id: "blog", label: "Blog", icon: "/icons/blog.svg", activeIcon: "/icons/blog-active.svg" },
 ];
 
 export function Header({ active }: { active?: NavSection }) {
