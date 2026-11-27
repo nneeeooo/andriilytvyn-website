@@ -17,7 +17,10 @@ export const creosQuery =
   _id,
   title,
   publishedAt,
-  "image": image.asset->url
+  vimeo,
+  "image": image.asset->url,
+  "width": image.asset->metadata.dimensions.width,
+  "height": image.asset->metadata.dimensions.height
 }`);
 
 export const postsQuery = defineQuery(`*[_type == "post"] | order(publishedAt desc){

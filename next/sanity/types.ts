@@ -159,6 +159,7 @@ export type Creo = {
     crop?: SanityImageCrop;
     _type: "image";
   };
+  vimeo?: string;
   publishedAt?: string;
 };
 
@@ -377,12 +378,15 @@ export type ProfileQueryResult = {
 
 // Source: ../next/sanity/queries.ts
 // Variable: creosQuery
-// Query: *[_type == "creo" && category == $category] | order(publishedAt desc){  _id,  title,  publishedAt,  "image": image.asset->url}
+// Query: *[_type == "creo" && category == $category] | order(publishedAt desc){  _id,  title,  publishedAt,  vimeo,  "image": image.asset->url,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height}
 export type CreosQueryResult = Array<{
   _id: string;
   title: string | null;
   publishedAt: string | null;
+  vimeo: string | null;
   image: string | null;
+  width: number | null;
+  height: number | null;
 }>;
 
 // Source: ../next/sanity/queries.ts
@@ -424,7 +428,7 @@ export type ProjectsQueryResult = Array<{
 declare global {
   interface SanityQueries {
     '*[_type == "profile" && _id == "profile"][0]{\n  name,\n  bio,\n  linkedin,\n  "resumeUrl": resume.asset->url,\n  toolGroups[]{\n    _key,\n    title,\n    tools[]->{ _id, name, "logo": logo.asset->url, width, height, tile }\n  }\n}': ProfileQueryResult;
-    '*[_type == "creo" && category == $category] | order(publishedAt desc){\n  _id,\n  title,\n  publishedAt,\n  "image": image.asset->url\n}': CreosQueryResult;
+    '*[_type == "creo" && category == $category] | order(publishedAt desc){\n  _id,\n  title,\n  publishedAt,\n  vimeo,\n  "image": image.asset->url,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height\n}': CreosQueryResult;
     '*[_type == "post"] | order(publishedAt desc){\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  "cover": cover.asset->url\n}': PostsQueryResult;
     '*[_type == "project"] | order(publishedAt desc){\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  description,\n  "cover": cover.asset->url,\n  tools[]->{ _id, name, "logo": logo.asset->url, width, height, tile },\n  link\n}': ProjectsQueryResult;
   }

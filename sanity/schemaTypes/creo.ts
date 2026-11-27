@@ -22,9 +22,18 @@ export const creo = defineType({
     defineField({
       name: "image",
       type: "image",
-      description: "9:16.",
+      description: "Any ratio: 16:9, 4:3, 1:1, 3:4, 9:16.",
       options: { hotspot: true },
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "vimeo",
+      title: "Vimeo URL",
+      type: "url",
+      description:
+        "AI video only. Link like https://vimeo.com/1250723159/a210251a4d (or the player URL). Image sets the ratio.",
+      hidden: ({ document }) => document?.category !== "ai-video",
+      validation: (rule) => rule.uri({ scheme: ["https"] }),
     }),
     defineField({ name: "publishedAt", type: "datetime", validation: (rule) => rule.required() }),
   ],

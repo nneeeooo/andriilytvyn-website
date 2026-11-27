@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SideActions, SortButton } from "./round-button";
 import { ScrollCorners } from "./scroll-corners";
 import type { CreosQueryResult } from "@/sanity/types";
@@ -16,20 +16,21 @@ export function CreoGrid({ creos }: { creos: CreosQueryResult }) {
       {sorted.length > 0 ? (
         <div>
           <ScrollCorners edge="top" radius="0.75rem" />
-          <ul className="grid grid-cols-3 gap-4">
-            {sorted.map((creo) => (
-              <li key={creo._id}>
-                <Image
-                  src={creo.image ?? ""}
-                  alt={creo.title ?? ""}
-                  width={1080}
-                  height={1920}
-                  sizes="22rem"
-                  className="aspect-9/16 w-full rounded-xl object-cover"
-                />
-              </li>
+          {/* Masonry that keeps reading order across rows: item i goes to column i % 3
+              (CSS `columns` would fill each column top to bottom instead). */}
+          <div className="flex items-start gap-4">
+            {[0, 1, 2].map((col) => (
+              <ul key={col} className="flex flex-1 flex-col gap-4">
+                {sorted
+                  .filter((_, i) => i % 3 === col)
+                  .map((creo) => (
+                    <li key={creo._id}>
+                      <CreoMedia creo={creo} />
+                    </li>
+                  ))}
+              </ul>
             ))}
-          </ul>
+          </div>
           <ScrollCorners edge="bottom" radius="0.75rem" />
         </div>
       ) : (
@@ -41,4 +42,83 @@ export function CreoGrid({ creos }: { creos: CreosQueryResult }) {
       </SideActions>
     </>
   );
+}
+
+/** Clicking a creo opens it in a larger overlay: the video if it has a Vimeo link, else the image. */
+function CreoMedia({ creo }: { creo: CreosQueryResult[number] }) {
+  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const src = vimeoSrc(creo.vimeo);
+  const width = creo.width ?? 1080;
+  const height = creo.height ?? 1920;
+
+  const ratio = `${width} / ${height}`;
+  const fit = `min(90vw, calc(90vh * ${width} / ${height}))`;
+
+  useEffect(() => {
+    if (open) dialog.current?.showModal();
+  }, [open]);
+
+  const image = (
+    <Image
+      src={creo.image ?? ""}
+      alt={creo.title ?? ""}
+      width={width}
+      height={height}
+      sizes="22rem"
+      className="h-auto w-full rounded-xl"
+    />
+  );
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={`${src ? "Play" : "View"} ${creo.title ?? (src ? "video" : "image")}`}
+        onClick={() => setOpen(true)}
+        className="block w-full cursor-pointer"
+      >
+        {image}
+      </button>
+      {open && (
+        // Esc closes natively; the click handler only adds close-on-backdrop.
+        // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+        <dialog
+          ref={dialog}
+          aria-label={creo.title ?? (src ? "Video" : "Image")}
+          onClose={() => setOpen(false)}
+          onClick={(e) => (!src || e.target === dialog.current) && dialog.current?.close()}
+          className="m-auto overflow-visible bg-transparent p-0 backdrop:bg-black/70 backdrop:backdrop-blur-md"
+        >
+          {src ? (
+            <iframe
+              src={`${src}&autoplay=1`}
+              title={creo.title ?? "Video"}
+              allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+              referrerPolicy="strict-origin-when-cross-origin"
+              style={{ aspectRatio: ratio, width: fit }}
+              className="block rounded-2xl"
+            />
+          ) : (
+            <Image
+              src={creo.image ?? ""}
+              alt={creo.title ?? ""}
+              width={width}
+              height={height}
+              sizes="90vw"
+              style={{ aspectRatio: ratio, width: fit }}
+              className="block rounded-2xl"
+            />
+          )}
+        </dialog>
+      )}
+    </>
+  );
+}
+
+/** Vimeo page or player URL -> player URL (keeps the unlisted `h` hash; `dnt=1` = no tracking cookies). */
+function vimeoSrc(url: string | null) {
+  const m = url?.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+))?(?:.*[?&]h=([\da-f]+))?/);
+  if (!m) return undefined;
+  const h = m[2] ?? m[3];
+  return `https://player.vimeo.com/video/${m[1]}?${h ? `h=${h}&` : ""}dnt=1&autopause=0&title=0&byline=0&portrait=0`;
 }
