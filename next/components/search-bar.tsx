@@ -20,7 +20,7 @@ export function SearchBar({
   const ref = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (open && focusWhenOpened) ref.current?.focus();
+    if (open && focusWhenOpened) ref.current?.focus({ preventScroll: true });
   }, [open, focusWhenOpened]);
 
   return (
@@ -37,7 +37,7 @@ export function SearchBar({
       // visible (and focusable) at once; closing includes it so the bar stays visible until it has collapsed.
       className={`block w-full rounded-xl bg-[#192a58] px-6 text-2xl leading-7 font-medium text-white outline-none duration-300 ease-out placeholder:text-white/50 [&::-webkit-search-cancel-button]:hidden ${
         open
-          ? "mb-4 h-[3.625rem] transition-[height,margin,opacity,translate]"
+          ? "sticky top-1 z-10 mb-4 h-[3.625rem] transition-[height,margin,opacity,translate]"
           : "invisible mb-0 h-0 -translate-y-2 opacity-0 transition-[height,margin,opacity,translate,visibility]"
       }`}
     />
