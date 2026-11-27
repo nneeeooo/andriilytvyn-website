@@ -1,4 +1,3 @@
-import { hoverLift } from "./hover";
 import Image from "next/image";
 import type { ProjectsQueryResult } from "@/sanity/types";
 import { ButtonLink } from "./button-link";
@@ -10,9 +9,7 @@ type Project = ProjectsQueryResult[number];
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article
-      className={`flex items-stretch gap-7 overflow-hidden rounded-2xl bg-[#192a58] ${hoverLift}`}
-    >
+    <article className="flex items-stretch gap-7 overflow-hidden rounded-2xl bg-[#192a58]">
       {project.cover ? (
         <Image
           src={project.cover}

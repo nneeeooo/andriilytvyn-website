@@ -1,6 +1,5 @@
 "use client";
 
-import { hoverLift } from "./hover";
 import Image from "next/image";
 import { useState } from "react";
 import { SideActions, SortButton } from "./round-button";
@@ -19,7 +18,7 @@ export function CreoGrid({ creos }: { creos: CreosQueryResult }) {
           <ScrollCorners edge="top" radius="0.75rem" />
           <ul className="grid grid-cols-3 gap-4">
             {sorted.map((creo) => (
-              <li key={creo._id} className={hoverLift}>
+              <li key={creo._id}>
                 <Image
                   src={creo.image ?? ""}
                   alt={creo.title ?? ""}
