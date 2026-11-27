@@ -20,23 +20,27 @@ export async function Portfolio({ category }: { category: CategorySlug }) {
   const creos = await sanityFetch(creosQuery, { category: current.slug });
 
   return (
-    <div className="relative grid grid-cols-[15.4rem_1fr] items-start gap-4">
-      <nav className="sticky top-1 flex flex-col gap-4">
-        {categories.map((c) => {
-          const isActive = c.slug === current.slug;
-          return (
-            <Link
-              key={c.slug}
-              href={`/portfolio/${c.slug}`}
-              aria-current={isActive ? "page" : undefined}
-              className={`flex items-center gap-2.5 rounded-2xl px-6 pt-3.5 pb-4 text-2xl leading-6 font-semibold ${hoverLift} ${isActive ? "bg-white text-[#192a58]" : "bg-[#192a58] text-white"}`}
-            >
-              <MaskIcon src={c.icon} size={32} />
-              {c.label}
-            </Link>
-          );
-        })}
-      </nav>
+    // Category tabs hang in the left margin, mirroring the round SideActions on the right,
+    // so the creo grid gets the full content width.
+    <div className="relative">
+      <div className="absolute inset-y-0 right-full mr-4 w-[15.4rem]">
+        <nav className="sticky top-1 flex flex-col gap-4">
+          {categories.map((c) => {
+            const isActive = c.slug === current.slug;
+            return (
+              <Link
+                key={c.slug}
+                href={`/portfolio/${c.slug}`}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center gap-2.5 rounded-2xl px-6 pt-3.5 pb-4 text-2xl leading-6 font-semibold ${hoverLift} ${isActive ? "bg-white text-[#192a58]" : "bg-[#192a58] text-white"}`}
+              >
+                <MaskIcon src={c.icon} size={32} />
+                {c.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
 
       <CreoGrid key={current.slug} creos={creos} />
     </div>

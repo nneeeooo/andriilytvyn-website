@@ -8,7 +8,7 @@ import { Header } from "./header";
  */
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative flex min-h-screen">
+    <div className="relative flex min-h-screen overflow-x-clip">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[url(/images/stars.jpg)] bg-size-[41.25rem_55rem] bg-top-left opacity-10"
@@ -17,8 +17,9 @@ export function PageShell({ children }: { children: React.ReactNode }) {
         <div className="px-18">
           <Header />
         </div>
-        {/* -mx-2 px-2: widen the clip box so the round buttons at the column edge can grow on hover. */}
-        <div className="-mx-2 min-h-0 flex-1 overflow-y-auto px-2 [scrollbar-width:none]">
+        {/* -mx-56 px-56: widen the clip box into the side margins so the portfolio tabs (left) and the
+            round buttons (right, growing on hover) hanging outside the content are not clipped. */}
+        <div className="-mx-56 min-h-0 flex-1 overflow-y-auto px-56 [scrollbar-width:none]">
           <div className="flex min-h-full flex-col px-18 pt-1">
             <main className="flex flex-1 flex-col">{children}</main>
             <Footer />

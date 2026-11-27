@@ -17,16 +17,16 @@ export function CreoGrid({ creos }: { creos: CreosQueryResult }) {
       {sorted.length > 0 ? (
         <div>
           <ScrollCorners edge="top" radius="0.75rem" />
-          {/* Masonry that keeps reading order across rows: item i goes to column i % 3
+          {/* Masonry that keeps reading order across rows: item i goes to column i % 4
               (CSS `columns` would fill each column top to bottom instead). */}
           <div className="flex items-start gap-4">
-            {[0, 1, 2].map((col) => (
+            {[0, 1, 2, 3].map((col) => (
               <ul key={col} className="flex flex-1 flex-col gap-4">
                 {sorted
-                  .filter((_, i) => i % 3 === col)
+                  .filter((_, i) => i % 4 === col)
                   .map((creo) => (
                     <li key={creo._id}>
-                      <CreoMedia creo={creo} priority={sorted.indexOf(creo) < 3} />
+                      <CreoMedia creo={creo} priority={sorted.indexOf(creo) < 4} />
                     </li>
                   ))}
               </ul>
