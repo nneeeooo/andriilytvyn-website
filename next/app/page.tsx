@@ -6,7 +6,7 @@ import { ToolsPanel } from "@/components/tools-panel";
 export default function Home() {
   return (
     <PageShell>
-      <div className="flex items-start justify-between">
+      <div className="flex items-start justify-between pt-[1.875rem]">
         <div className="flex w-[39.5rem] flex-col gap-16">
           <div className="flex flex-col gap-9">
             <div className="text-2xl leading-7 font-medium text-[#f8f8f8]">
