@@ -43,7 +43,7 @@ export default async function Home() {
       <RemImage
         src="/images/pig.png"
         w={583}
-        h={754}
+        h={688}
         priority
         className="-mr-18 opacity-60 mix-blend-luminosity"
       />
