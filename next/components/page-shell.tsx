@@ -21,17 +21,17 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       />
       <div className="relative mx-auto flex h-dvh w-full max-w-[90rem] flex-col md:min-h-[67.5rem]">
         <Header />
-        {/* -mx-56 px-56: widen the clip box into the side margins so the portfolio tabs (left) and the
-            round buttons (right, growing on hover) hanging outside the content are not clipped. */}
+        {/* Scroll area spans the whole window (negative margin + matching padding) so the portfolio tabs (left), the
+            round buttons (right) and the full-width footer band are not clipped. */}
         <div
           id="page-scroll"
-          className="-mx-56 min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-56"
+          className="mx-[calc(50%-50vw)] min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-[calc(50vw-50%)]"
         >
           {/* 900px–wide: 5.5rem side padding fits the round side buttons (1rem gap + 3.625rem + hover grow). */}
           <div className="flex min-h-full flex-col px-9 pt-1 md:px-18 min-[900px]:max-wide:px-22">
             <main className="flex flex-1 flex-col">{children}</main>
-            {/* Phone: on every page, the hair pig peeks out from behind the footer. */}
-            <div className="flex flex-col items-center gap-4.5 overflow-hidden pt-16 md:hidden">
+            {/* Every page: the hair pig peeks out from behind the footer (phone centered, desktop right). */}
+            <div className="flex flex-col items-center gap-4.5 overflow-hidden pt-16 md:items-end md:pr-8">
               {/* Cached Sanity query, but under cacheComponents it must not block the shell. */}
               <Suspense fallback={<PigBubble resume="/resume" />}>
                 <PigContact />
