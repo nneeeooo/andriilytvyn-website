@@ -87,12 +87,9 @@ const sectionNames: Record<string, string> = {
   portfolio: "Portfolio",
   projects: "Projects",
   blog: "Blog",
-  copyright: "Copyright",
-  privacy: "Privacy",
-  resume: "Resume",
 };
 
-/** Section from the first URL segment; "Menu" while the menu is open. */
+/** Section from the first URL segment (main sections only, others show the name); "Menu" while open. */
 function RoutedTitle({ menuOpen }: { menuOpen: boolean }) {
   const segment = usePathname().split("/")[1];
   return <Title section={menuOpen ? "Menu" : sectionNames[segment]} />;
