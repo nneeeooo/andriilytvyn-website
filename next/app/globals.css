@@ -5,7 +5,34 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Room for the portfolio tabs and round side buttons in the margins around the 90rem column. */
+@theme {
+  --breakpoint-wide: 92.5rem;
+}
+
+/*
+ * Every size is in rem, so the root font size scales the whole site.
+ * Phone (mobile design is ~2/3 of desktop): 2/3 of 16px. From md: grows with the window up to
+ * 11.2px (70%), where the 90rem column is 1008px wide.
+ */
+html {
+  font-size: 66.667%;
+}
+@media (width >= 48rem) {
+  html {
+    font-size: clamp(9.6px, 0.78vw, 11.2px);
+  }
+}
+
 body {
   background: #223a77;
   color: #f8f8f8;
+}
+
+/* No scrollbars anywhere. Scrolling still works. */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
 }

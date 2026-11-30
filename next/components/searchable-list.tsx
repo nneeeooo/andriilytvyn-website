@@ -66,28 +66,36 @@ function ListView<T>({
   return (
     <div className="relative">
       <ScrollCorners edge="top" radius="1rem" />
-      {/* Open search stays pinned under the header; its backdrop (page background, reaching up over
-          the 0.25rem lift gap) hides items scrolling under it, and a second set of corners rounds
-          the list edge right below the bar. */}
+      {/* Toolbar pinned under the header: the round buttons (right of the content from md, at the
+          start of the row otherwise) and the search bar. While it shows something over the list (search
+          open, or buttons in the row), its backdrop (page background, reaching up over the 0.25rem lift
+          gap) hides items scrolling under it, and a second set of corners rounds the list edge right below. */}
       <div
-        className={`sticky top-1 z-20 flow-root ${
-          searchOpen
-            ? "before:absolute before:inset-x-0 before:-top-1 before:bottom-0 before:-z-10 before:[background:var(--page-bg)]"
-            : ""
+        className={`sticky top-1 z-20 flex items-start gap-3 before:absolute before:inset-x-0 before:-top-1 before:bottom-0 before:-z-10 before:[background:var(--page-bg)] ${
+          searchOpen ? "pb-6 md:pb-4" : "pb-6 md:pb-0 md:before:hidden"
         }`}
         style={{ "--page-bg": pageBackground } as React.CSSProperties}
       >
+        <SideActions>
+          {/* Phone: the search field is always shown, so only desktop gets the toggle. */}
+          <RoundButton
+            className="max-md:hidden"
+            icon={searchOpen ? "/icons/close.svg" : "/icons/search.svg"}
+            label={searchOpen ? "Close search" : "Search"}
+            active={searchOpen}
+            onClick={toggleSearch}
+          />
+          <SortButton oldestFirst={oldestFirst} onToggle={() => setOldestFirst((v) => !v)} />
+        </SideActions>
         <SearchBar
           open={searchOpen}
           value={query}
           onChange={(v) => setQuery?.(v)}
           focusWhenOpened={openedByClick}
         />
-        {searchOpen && (
-          <div className="relative top-1">
-            <ScrollCorners edge="top" radius="1rem" />
-          </div>
-        )}
+        <div className={`absolute inset-x-0 -bottom-1 ${searchOpen ? "" : "md:hidden"}`}>
+          <ScrollCorners edge="top" radius="1rem" />
+        </div>
       </div>
       {visible.length > 0 ? (
         children(visible)
@@ -95,16 +103,6 @@ function ListView<T>({
         <p className="pt-3.5 text-2xl leading-6 text-white/50">Nothing found.</p>
       )}
       <ScrollCorners edge="bottom" radius="1rem" />
-
-      <SideActions>
-        <RoundButton
-          icon={searchOpen ? "/icons/close.svg" : "/icons/search.svg"}
-          label={searchOpen ? "Close search" : "Search"}
-          active={searchOpen}
-          onClick={toggleSearch}
-        />
-        <SortButton oldestFirst={oldestFirst} onToggle={() => setOldestFirst((v) => !v)} />
-      </SideActions>
     </div>
   );
 }

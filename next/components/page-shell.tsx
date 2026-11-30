@@ -1,31 +1,56 @@
 import { Footer } from "./footer";
+import { Suspense } from "react";
 import { Header } from "./header";
+import { ScrollReset } from "./scroll-reset";
+import { Pig, pigs } from "./pig";
+import { PigBubble } from "./pig-bubble";
+import { sanityFetch } from "@/sanity/fetch";
+import { profileQuery } from "@/sanity/queries";
 
 /**
  * Rendered once in the root layout, so the header stays mounted across navigations.
- * Starry background + fixed 1440px (90rem) column. Header stays on top; everything below it
+ * Starry background + a column up to 1440px (90rem) wide. Header stays on top; everything below it
  * (page content + footer) scrolls in one area, with the footer pushed to the bottom when content is short.
  */
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative flex min-h-screen overflow-x-clip">
+    <div className="relative flex min-h-dvh overflow-x-clip">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[url(/images/stars.jpg)] bg-size-[41.25rem_55rem] bg-top-left opacity-10"
       />
-      <div className="relative mx-auto flex h-screen min-h-[67.5rem] w-[90rem] shrink-0 flex-col">
-        <div className="px-18">
-          <Header />
-        </div>
+      <div className="relative mx-auto flex h-dvh w-full max-w-[90rem] flex-col md:min-h-[67.5rem]">
+        <Header />
         {/* -mx-56 px-56: widen the clip box into the side margins so the portfolio tabs (left) and the
             round buttons (right, growing on hover) hanging outside the content are not clipped. */}
-        <div className="-mx-56 min-h-0 flex-1 overflow-y-auto px-56 [scrollbar-width:none]">
-          <div className="flex min-h-full flex-col px-18 pt-1">
+        <div
+          id="page-scroll"
+          className="-mx-56 min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-56"
+        >
+          <div className="flex min-h-full flex-col px-9 pt-1 md:px-18">
             <main className="flex flex-1 flex-col">{children}</main>
+            {/* Phone: on every page, the hair pig peeks out from behind the footer. */}
+            <div className="flex flex-col items-center gap-4.5 overflow-hidden pt-16 md:hidden">
+              {/* Cached Sanity query, but under cacheComponents it must not block the shell. */}
+              <Suspense fallback={<PigBubble resume="/resume" />}>
+                <PigContact />
+              </Suspense>
+              <Pig pig={pigs.hair} sizes="200px" className="group relative -mb-23.5 w-73.5" />
+            </div>
             <Footer />
           </div>
         </div>
       </div>
+      {/* usePathname needs Suspense on routes prerendered without the URL. */}
+      <Suspense>
+        <ScrollReset />
+      </Suspense>
     </div>
   );
+}
+
+/** Pig speech bubble linking to the resume from the profile (cached query). */
+async function PigContact() {
+  const profile = await sanityFetch(profileQuery);
+  return <PigBubble resume={profile?.resumeUrl ?? "/resume"} />;
 }

@@ -8,7 +8,7 @@ export type ToolData = NonNullable<
 /** Tool/tech logos. Sizes are design px; `tile: false` = logo already has its own tile. */
 export function ToolList({ tools }: { tools: ToolData[] }) {
   return (
-    <ul className="flex items-center gap-4">
+    <ul className="flex flex-wrap items-center gap-3 md:gap-4">
       {tools.map((tool) =>
         tool.logo ? (
           <li
@@ -16,7 +16,7 @@ export function ToolList({ tools }: { tools: ToolData[] }) {
             className={`group relative ${
               tool.tile === false
                 ? "flex"
-                : "flex size-14 items-center justify-center rounded-xl bg-[#0a0a18]"
+                : "flex size-15.75 md:size-14 items-center justify-center rounded-xl bg-[#0a0a18]"
             }`}
           >
             <RemImage

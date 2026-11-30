@@ -1,11 +1,14 @@
 import { hoverGrow } from "./hover";
 import { MaskIcon } from "./mask-icon";
 
-/** Column of round action buttons just right of the content; stays in view while the page scrolls. */
+/**
+ * Round action buttons. From md: a column just right of the content, in the page padding (place inside a sticky
+ * toolbar so it stays in view). Phone: a row at the start of that toolbar.
+ */
 export function SideActions({ children }: { children: React.ReactNode }) {
   return (
-    <div className="absolute inset-y-0 left-full ml-4">
-      <div className="sticky top-1 flex flex-col gap-4">{children}</div>
+    <div className="flex shrink-0 gap-3 md:absolute md:top-0 md:left-full md:ml-2 md:flex-col md:gap-4 wide:ml-4">
+      {children}
     </div>
   );
 }
@@ -16,6 +19,7 @@ type Props = {
   /** Active = white button with dark icon. */
   active?: boolean;
   /** Flip the icon upside down (e.g. reversed sort). */
+  className?: string;
   flip?: boolean;
   onClick?: () => void;
 };
@@ -39,7 +43,14 @@ export function SortButton({
   );
 }
 
-export function RoundButton({ icon, label, active = false, flip = false, onClick }: Props) {
+export function RoundButton({
+  icon,
+  label,
+  active = false,
+  flip = false,
+  className = "",
+  onClick,
+}: Props) {
   return (
     <button
       type="button"
@@ -47,7 +58,7 @@ export function RoundButton({ icon, label, active = false, flip = false, onClick
       title={label}
       aria-pressed={onClick ? active : undefined}
       onClick={onClick}
-      className={`flex cursor-pointer items-center justify-center rounded-[4rem] p-[1.0625rem] ${hoverGrow} ${active ? "bg-white text-[#192a58]" : "bg-[#1b2e60] text-white"}`}
+      className={`${className} flex cursor-pointer items-center justify-center rounded-[4rem] p-3.75 md:p-[1.0625rem] ${hoverGrow} ${active ? "bg-white text-[#192a58]" : "bg-[#1b2e60] text-white"}`}
     >
       <MaskIcon src={icon} size={24} className={flip ? "-scale-y-100" : ""} />
     </button>

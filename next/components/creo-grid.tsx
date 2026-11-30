@@ -2,13 +2,40 @@
 
 import Image, { getImageProps } from "next/image";
 import { preload } from "react-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SideActions, SortButton } from "./round-button";
 import { ScrollCorners } from "./scroll-corners";
 import type { CreosQueryResult } from "@/sanity/types";
 
-/** Creo grid with the round sort-order toggle. `creos` come newest first. */
-export function CreoGrid({ creos, columns }: { creos: CreosQueryResult; columns: number }) {
+/** Fewer columns on smaller windows: phone `phone` (default 2), up to lg 3, then the category's own count. */
+function useColumns(max: number, phone = 2) {
+  const width = useSyncExternalStore(
+    (onChange) => {
+      addEventListener("resize", onChange);
+      return () => removeEventListener("resize", onChange);
+    },
+    () => innerWidth,
+    () => Infinity,
+  );
+  return Math.min(max, width < 768 ? phone : width < 1024 ? 3 : max);
+}
+
+/**
+ * Creo grid with the round sort-order toggle. `creos` come newest first.
+ * `filters` (category pills on narrower windows) share the toolbar row with the sort button.
+ */
+export function CreoGrid({
+  creos,
+  columns: maxColumns,
+  phoneColumns,
+  filters,
+}: {
+  creos: CreosQueryResult;
+  columns: number;
+  phoneColumns?: number;
+  filters?: React.ReactNode;
+}) {
+  const columns = useColumns(maxColumns, phoneColumns);
   const [oldestFirst, setOldestFirst] = useState(false);
   const sorted = oldestFirst ? creos.toReversed() : creos;
 
@@ -17,14 +44,21 @@ export function CreoGrid({ creos, columns }: { creos: CreosQueryResult; columns:
 
   return (
     <>
+      {/* Desktop: only the sort button, right of the content, pinned while scrolling. */}
+      <div className="relative z-20 flex flex-wrap items-start gap-x-2.25 pb-6 md:sticky md:top-1 md:flex-nowrap md:pb-0">
+        <SideActions>
+          <SortButton oldestFirst={oldestFirst} onToggle={() => setOldestFirst((v) => !v)} />
+        </SideActions>
+        <div className="contents md:hidden">{filters}</div>
+      </div>
       {sorted.length > 0 ? (
         <div>
           <ScrollCorners edge="top" radius="0.75rem" />
           {/* Masonry that keeps reading order across rows: item i goes to column i % columns
               (CSS `columns` would fill each column top to bottom instead). */}
-          <div className="flex items-start gap-4">
+          <div className="flex items-start gap-4.5 md:gap-4">
             {Array.from({ length: columns }, (_, col) => (
-              <ul key={col} className="flex flex-1 flex-col gap-4">
+              <ul key={col} className="flex min-w-0 flex-1 flex-col gap-4.5 md:gap-4">
                 {sorted
                   .filter((_, i) => i % columns === col)
                   .map((creo) => (
@@ -44,10 +78,6 @@ export function CreoGrid({ creos, columns }: { creos: CreosQueryResult; columns:
       ) : (
         <p className="pt-3.5 text-2xl leading-6 text-white/50">Coming soon.</p>
       )}
-
-      <SideActions>
-        <SortButton oldestFirst={oldestFirst} onToggle={() => setOldestFirst((v) => !v)} />
-      </SideActions>
     </>
   );
 }
@@ -90,7 +120,7 @@ function CreoMedia({
       height={height}
       sizes={`${66 / columns}rem`}
       priority={priority}
-      className="h-auto w-full rounded-xl"
+      className="h-auto w-full rounded-[1.125rem] md:rounded-xl"
     />
   );
   return (

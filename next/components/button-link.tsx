@@ -2,13 +2,16 @@ import { hoverLift } from "./hover";
 import Link from "next/link";
 import { RemImage } from "./rem-image";
 
+// Phone (Figma, px): dark/light 36 high, padding 9/14, gap 8, 14/18 text; card padding 8/12, gap 6, 16/20 text.
 const variants = {
-  dark: "gap-4 bg-[#192a58] text-[#f8f8f8]",
-  light: "gap-4 bg-[#f8f8f8] text-[#213973]",
-  card: "gap-2.5 bg-[#f8f8f8] text-[#0e1730]",
+  dark: "gap-3 md:gap-4 bg-[#192a58] text-[#f8f8f8] max-md:px-5.25 max-md:py-[0.84375rem] max-md:text-[1.3125rem] max-md:leading-[1.6875rem]",
+  light:
+    "gap-3 md:gap-4 bg-[#f8f8f8] text-[#213973] max-md:px-5.25 max-md:py-[0.84375rem] max-md:text-[1.3125rem] max-md:leading-[1.6875rem]",
+  card: "gap-2.25 md:gap-2.5 bg-[#f8f8f8] text-[#0e1730] max-md:px-4.5 max-md:py-3 max-md:leading-[1.875rem]",
 };
 
 type Props = {
+  className?: string;
   href: string;
   icon: string;
   iconSize: number;
@@ -16,11 +19,18 @@ type Props = {
   children: React.ReactNode;
 };
 
-export function ButtonLink({ href, icon, iconSize, variant, children }: Props) {
-  const className = `flex w-fit items-center rounded-2xl px-6 pt-3.5 pb-4 text-2xl leading-6 font-semibold ${hoverLift} ${variants[variant]}`;
+export function ButtonLink({
+  href,
+  icon,
+  iconSize,
+  variant,
+  className: extra = "",
+  children,
+}: Props) {
+  const className = `${extra} flex w-fit items-center rounded-xl md:rounded-2xl md:px-6 md:pt-3.5 md:pb-4 text-2xl md:leading-6 font-semibold ${hoverLift} ${variants[variant]}`;
   const content = (
     <>
-      <RemImage src={icon} w={iconSize} />
+      <RemImage src={icon} w={iconSize} mobile={{ w: 16 }} />
       {children}
     </>
   );

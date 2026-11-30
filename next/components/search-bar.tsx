@@ -31,14 +31,14 @@ export function SearchBar({
       placeholder="Search..."
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      inert={!open}
+      // Phone and narrower windows: always shown (pill, 36px). Wide: collapses when closed.
       // Open: same height as the round buttons next to it; card color like the items below.
       // The transition list comes from the target state: opening leaves `visibility` out so the input is
       // visible (and focusable) at once; closing includes it so the bar stays visible until it has collapsed.
-      className={`block w-full rounded-xl bg-[#192a58] px-6 text-2xl leading-7 font-medium text-white outline-none duration-300 ease-out placeholder:text-white/50 [&::-webkit-search-cancel-button]:hidden ${
+      className={`block h-[3.375rem] min-w-0 flex-1 rounded-full bg-[#1b2e60] px-6 text-[1.3125rem] leading-7 md:text-2xl md:rounded-xl md:bg-[#192a58] font-medium text-white outline-none md:duration-300 md:ease-out placeholder:text-white/50 [&::-webkit-search-cancel-button]:hidden ${
         open
-          ? "sticky top-1 z-10 mb-4 h-[3.625rem] transition-[height,margin,opacity,translate]"
-          : "invisible mb-0 h-0 -translate-y-2 opacity-0 transition-[height,margin,opacity,translate,visibility]"
+          ? "md:h-[3.625rem] md:transition-[height,opacity,translate]"
+          : "md:invisible md:h-0 md:-translate-y-2 md:opacity-0 md:transition-[height,opacity,translate,visibility]"
       }`}
     />
   );

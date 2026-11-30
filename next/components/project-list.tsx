@@ -19,7 +19,7 @@ export function ProjectList({ projects }: { projects: ProjectsQueryResult }) {
       }
     >
       {(visible) => (
-        <ul className="flex flex-col gap-4">
+        <ul className="flex flex-col gap-6 md:gap-4">
           {visible.map((project) => (
             <li key={project._id}>
               <ProjectCard project={project} />
