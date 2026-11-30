@@ -18,7 +18,7 @@ const sections = [
  * each pig's left/top/width in % of it.
  */
 const cluster = [
-  { pig: pigs.hair, left: 0, top: 0, width: 46.7 },
+  { pig: pigs.scarf, left: 0, top: 0, width: 46.7 },
   { pig: pigs.glasses, left: 59.8, top: 0.6, width: 40.2 },
   { pig: pigs.laptop, left: 2.6, top: 55.7, width: 47 },
   { pig: pigs.beret, left: 60.3, top: 57.1, width: 38.2 },

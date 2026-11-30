@@ -3,6 +3,7 @@ import Image from "next/image";
 /** Sticker pig art (trimmed PNGs, size in px). */
 export const pigs = {
   hair: { src: "/images/pigs/hair.png", w: 305, h: 334 },
+  scarf: { src: "/images/pigs/scarf.png", w: 350, h: 414 },
   glasses: { src: "/images/pigs/glasses.png", w: 337, h: 424 },
   laptop: { src: "/images/pigs/laptop.png", w: 390, h: 393 },
   beret: { src: "/images/pigs/beret.png", w: 340, h: 421 },
