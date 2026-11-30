@@ -26,7 +26,7 @@ export function PostCard({ post }: { post: Post }) {
           className="aspect-4/3 w-full object-cover"
         />
       )}
-      <div className="flex flex-col gap-5 px-[1.875rem] pb-7">
+      <div className="flex flex-col gap-3 px-7.5 pb-9">
         <h2 className="text-2xl leading-7 font-semibold text-white">{post.title}</h2>
         {post.publishedAt && (
           <time
