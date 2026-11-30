@@ -9,25 +9,26 @@ type Project = ProjectsQueryResult[number];
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col gap-1.5 overflow-hidden rounded-3xl bg-[#192a58] md:flex-row md:rounded-2xl md:items-stretch md:gap-7">
-      {project.cover ? (
-        <Image
-          src={project.cover}
-          alt=""
-          width={1200}
-          height={900}
-          sizes="(width < 48rem) 100vw, 30rem"
-          className="aspect-358/201 w-full shrink-0 object-cover md:h-90 md:w-120"
-        />
-      ) : (
-        <div className="aspect-358/201 w-full shrink-0 md:h-90 md:w-120" />
-      )}
-      <div className="flex flex-1 flex-col justify-center gap-4.5 px-6 pt-4.5 pb-5.25 md:gap-6 md:py-7.5 md:pr-8 md:pl-0">
+    <article className="flex flex-col gap-1.5 overflow-hidden rounded-3xl bg-[#192a58] sm:flex-row sm:items-stretch sm:gap-7 md:rounded-2xl">
+      {/* Box sets the size (phone 358:201; 640–768px stretches to the text column; from md 480x360),
+          the cover fills it, so covers of any aspect ratio keep cards the same shape. */}
+      <div className="relative aspect-358/201 w-full shrink-0 sm:aspect-auto sm:w-2/5 md:h-90 md:w-120">
+        {project.cover && (
+          <Image
+            src={project.cover}
+            alt=""
+            fill
+            sizes="(width < 40rem) 100vw, (width < 48rem) 40vw, 30rem"
+            className="object-cover"
+          />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col justify-center gap-4.5 px-6 pt-4.5 pb-5.25 sm:py-6 sm:pr-6 sm:pl-0 md:gap-6 md:py-7.5 md:pr-8">
         <div className="flex flex-col gap-3 text-2xl leading-[1.875rem] md:leading-7">
           <h2 className="font-semibold text-white">{project.title}</h2>
           {/* One text block (lines kept via pre-line) so line-clamp can end the 3rd line with "…";
               separate <p> blocks get cut without it. */}
-          <p className="line-clamp-2 font-medium md:line-clamp-3 whitespace-pre-line text-white/50">
+          <p className="line-clamp-3 font-medium whitespace-pre-line text-white/50">
             {project.description?.join("\n")}
           </p>
         </div>
@@ -38,7 +39,7 @@ export function ProjectCard({ project }: { project: Project }) {
             icon={linkIcons[project.link.label]}
             iconSize={32}
             variant="card"
-            className="max-md:w-full max-md:justify-center"
+            className="max-sm:w-full max-sm:justify-center"
           >
             {project.link.label}
           </ButtonLink>

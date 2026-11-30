@@ -14,7 +14,7 @@ type Post = PostsQueryResult[number];
 export function PostCard({ post }: { post: Post }) {
   return (
     <article
-      className={`flex flex-col overflow-hidden rounded-3xl md:gap-7 md:rounded-2xl bg-[#192a58] ${hoverLift}`}
+      className={`flex flex-col overflow-hidden rounded-3xl sm:gap-7 sm:rounded-2xl bg-[#192a58] ${hoverLift}`}
     >
       {post.cover && (
         <Image
@@ -23,10 +23,10 @@ export function PostCard({ post }: { post: Post }) {
           width={1200}
           height={900}
           sizes="29rem"
-          className="aspect-358/201 w-full object-cover md:aspect-4/3"
+          className="aspect-358/201 w-full object-cover sm:aspect-4/3"
         />
       )}
-      <div className="flex flex-col gap-3 px-6 py-4.5 md:px-7.5 md:pt-0 md:pb-9">
+      <div className="flex flex-col gap-3 px-6 py-4.5 sm:px-7.5 sm:pt-0 sm:pb-9">
         <h2 className="text-2xl leading-[1.875rem] font-semibold text-white md:leading-7">
           {post.title}
         </h2>

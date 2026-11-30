@@ -13,7 +13,7 @@ export function BlogList({ posts }: { posts: PostsQueryResult }) {
       matches={(post, q) => !!post.title?.toLowerCase().includes(q)}
     >
       {(visible) => (
-        <ul className="grid gap-6 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {visible.map((post) => (
             <li key={post._id}>
               <PostCard post={post} />
