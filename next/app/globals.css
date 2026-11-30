@@ -36,3 +36,14 @@ body {
 *::-webkit-scrollbar {
   display: none;
 }
+
+/* Text selection in the site colors: light card text on the page blue. */
+::selection {
+  background: #f8f8f8;
+  color: #192a58;
+}
+
+/* Images can't be dragged (Chromium/Safari; NoImageDrag covers Firefox). */
+img {
+  -webkit-user-drag: none;
+}

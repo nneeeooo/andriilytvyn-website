@@ -27,13 +27,13 @@ export function PostCard({ post }: { post: Post }) {
         />
       )}
       <div className="flex flex-col gap-3 px-6 py-4.5 sm:px-7.5 sm:pt-0 sm:pb-9">
-        <h2 className="text-2xl leading-[1.875rem] font-semibold text-white md:leading-7">
+        <h2 className="text-2xl leading-[1.875rem] font-semibold text-white select-text md:leading-7">
           {post.title}
         </h2>
         {post.publishedAt && (
           <time
             dateTime={post.publishedAt}
-            className="text-2xl leading-[1.875rem] font-medium text-white/50 md:leading-6"
+            className="select-text text-2xl leading-[1.875rem] font-medium text-white/50 md:leading-6"
           >
             {dateFormat.format(new Date(post.publishedAt))}
           </time>

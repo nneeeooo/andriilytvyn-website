@@ -1,6 +1,7 @@
 import { Footer } from "./footer";
 import { Suspense } from "react";
 import { Header } from "./header";
+import { NoImageDrag } from "./no-image-drag";
 import { ScrollReset } from "./scroll-reset";
 import { Pig, pigs } from "./pig";
 import { PigBubble } from "./pig-bubble";
@@ -46,6 +47,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       <Suspense>
         <ScrollReset />
       </Suspense>
+      <NoImageDrag />
     </div>
   );
 }

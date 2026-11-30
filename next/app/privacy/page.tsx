@@ -10,7 +10,7 @@ const link = "underline underline-offset-4 hover:text-[#f8f8f8]";
 export default function PrivacyPolicyPage() {
   return (
     <article
-      className={`flex flex-col gap-10 ${panel} text-2xl leading-7 font-medium text-[#f8f8f8]/80`}
+      className={`select-text flex flex-col gap-10 ${panel} text-2xl leading-7 font-medium text-[#f8f8f8]/80`}
     >
       <header className="flex flex-col gap-4">
         <h1 className="text-5xl leading-none font-semibold text-[#f8f8f8]">Privacy Policy</h1>

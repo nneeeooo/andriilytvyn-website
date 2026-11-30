@@ -10,7 +10,8 @@ import { profileQuery } from "@/sanity/queries";
 const sections = [
   { href: "/portfolio", label: "Portfolio", icon: "/icons/portfolio.svg", pig: pigs.beret },
   { href: "/projects", label: "Projects", icon: "/icons/projects.svg", pig: pigs.laptop },
-  { href: "/blog", label: "Blog", icon: "/icons/blog.svg", pig: pigs.glasses },
+  // Blog hidden for now (also in nav-links.tsx); put back and use grid-cols-3 below:
+  // { href: "/blog", label: "Blog", icon: "/icons/blog.svg", pig: pigs.glasses },
 ];
 
 /**
@@ -31,7 +32,7 @@ export default async function Home() {
     <div className="flex flex-col md:flex-row md:items-start md:justify-between md:gap-10 md:pt-[1.875rem]">
       <div className="flex flex-col gap-9 md:w-[39.5rem] md:shrink-0 md:gap-16">
         <div className="flex flex-col gap-6 md:gap-9">
-          <div className="flex flex-col gap-7.5 text-2xl leading-[1.875rem] font-medium text-[#f8f8f8] md:gap-7 md:leading-7">
+          <div className="flex flex-col gap-7.5 select-text text-2xl leading-[1.875rem] font-medium text-[#f8f8f8] md:gap-7 md:leading-7">
             {profile?.bio?.map((paragraph) => (
               <p key={paragraph} className="whitespace-pre-line">
                 {paragraph}
@@ -59,7 +60,7 @@ export default async function Home() {
             </ButtonLink>
           </div>
 
-          <nav className="grid grid-cols-3 gap-3 md:hidden">
+          <nav className="grid grid-cols-2 gap-3 md:hidden">
             {sections.map((s) => (
               <Link
                 key={s.href}
