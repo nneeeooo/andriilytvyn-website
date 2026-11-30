@@ -14,6 +14,7 @@ type PigArt = (typeof pigs)[keyof typeof pigs];
  * Pig tinted to the page blue (80% luminosity blend, as in Figma); full color on hover of the
  * nearest `group`. A colored copy on top fades in, since blend modes can't animate.
  * Size it with width or height in `className`; the other side follows the art's aspect ratio.
+ * `colored`: always full color, no tint.
  * `className` must position it (relative or absolute): the images inside fill it.
  */
 export function Pig({
@@ -22,12 +23,14 @@ export function Pig({
   priority,
   className = "relative",
   style,
+  colored = false,
 }: {
   pig: PigArt;
   sizes: string;
   priority?: boolean;
   className?: string;
   style?: React.CSSProperties;
+  colored?: boolean;
 }) {
   const image = (extra: string) => (
     <Image
@@ -42,8 +45,14 @@ export function Pig({
   );
   return (
     <div className={className} style={{ aspectRatio: `${pig.w} / ${pig.h}`, ...style }}>
-      {image("opacity-80 mix-blend-luminosity")}
-      {image("opacity-0 transition-opacity duration-300 group-hover:opacity-100")}
+      {colored ? (
+        image("")
+      ) : (
+        <>
+          {image("opacity-80 mix-blend-luminosity")}
+          {image("opacity-0 transition-opacity duration-300 group-hover:opacity-100")}
+        </>
+      )}
     </div>
   );
 }

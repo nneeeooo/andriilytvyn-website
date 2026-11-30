@@ -66,7 +66,7 @@ export default async function Home() {
                 href={s.href}
                 className="group flex h-56.25 flex-col items-center justify-end gap-6 rounded-xl bg-[#192a58] pb-6 text-[1.3125rem] leading-[1.6875rem] font-semibold text-[#f8f8f8] transition-colors duration-200 hover:bg-[#f8f8f8] hover:text-[#192a58]"
               >
-                <Pig pig={s.pig} sizes="80px" className="relative h-29.25" />
+                <Pig pig={s.pig} sizes="80px" colored className="relative h-29.25" />
                 <span className="flex items-center gap-3">
                   <MaskIcon src={s.icon} size={21} />
                   {s.label}
