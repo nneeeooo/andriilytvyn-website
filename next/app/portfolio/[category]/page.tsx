@@ -1,22 +1,22 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { categories, Portfolio, type CategorySlug } from "@/components/portfolio";
+import { categories, PortfolioGrid, type CategorySlug } from "@/components/portfolio";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ category: c.slug }));
 }
 
-// Header/footer stay in the shared App Shell; only the URL-dependent part waits on params.
+// Filters live in the portfolio layout and stay mounted; only this URL-dependent grid waits on params.
 export default function PortfolioCategoryPage({ params }: PageProps<"/portfolio/[category]">) {
   return (
     <Suspense>
-      <CategoryContent params={params} />
+      <CategoryGrid params={params} />
     </Suspense>
   );
 }
 
-async function CategoryContent({ params }: Pick<PageProps<"/portfolio/[category]">, "params">) {
+async function CategoryGrid({ params }: Pick<PageProps<"/portfolio/[category]">, "params">) {
   const { category } = await params;
   if (!categories.some((c) => c.slug === category)) notFound();
-  return <Portfolio category={category as CategorySlug} />;
+  return <PortfolioGrid category={category as CategorySlug} />;
 }

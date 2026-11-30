@@ -1,5 +1,5 @@
-import { Portfolio } from "@/components/portfolio";
+import { PortfolioGrid } from "@/components/portfolio";
 
 export default function PortfolioPage() {
-  return <Portfolio category="ai-video" />;
+  return <PortfolioGrid category="ai-video" />;
 }

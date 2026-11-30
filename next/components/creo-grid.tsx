@@ -3,7 +3,7 @@
 import Image, { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { SideActions, SortButton } from "./round-button";
+import { usePortfolioSort } from "./portfolio-sort";
 import { ScrollCorners } from "./scroll-corners";
 import type { CreosQueryResult } from "@/sanity/types";
 
@@ -22,35 +22,26 @@ function useColumns(max: number, phone = 2) {
 
 /**
  * Creo grid with the round sort-order toggle. `creos` come newest first.
- * `filters` (category pills on narrower windows) share the toolbar row with the sort button.
+ * Sort order comes from the portfolio layout (PortfolioSortProvider), which also renders the button.
  */
 export function CreoGrid({
   creos,
   columns: maxColumns,
   phoneColumns,
-  filters,
 }: {
   creos: CreosQueryResult;
   columns: number;
   phoneColumns?: number;
-  filters?: React.ReactNode;
 }) {
   const columns = useColumns(maxColumns, phoneColumns);
-  const [oldestFirst, setOldestFirst] = useState(false);
+  const { oldestFirst, reset } = usePortfolioSort();
+  // New category (this grid is keyed by it): start newest first.
+  // oxlint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => reset(), []);
   const sorted = oldestFirst ? creos.toReversed() : creos;
-
-  // Next keeps the state of pages you navigate away from (React <Activity>); reset the sort when hidden.
-  useEffect(() => () => setOldestFirst(false), []);
 
   return (
     <>
-      {/* Desktop: only the sort button, right of the content, pinned while scrolling. */}
-      <div className="relative z-20 flex flex-wrap items-start gap-x-2.25 gap-y-3 pb-6 min-[900px]:sticky min-[900px]:top-1 min-[900px]:flex-nowrap min-[900px]:pb-0">
-        <SideActions>
-          <SortButton oldestFirst={oldestFirst} onToggle={() => setOldestFirst((v) => !v)} />
-        </SideActions>
-        <div className="contents min-[900px]:hidden">{filters}</div>
-      </div>
       {sorted.length > 0 ? (
         <div>
           <ScrollCorners edge="top" radius="0.75rem" />
