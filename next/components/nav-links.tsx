@@ -17,7 +17,8 @@ const nav = [
     icon: "/icons/projects.svg",
     activeIcon: "/icons/projects-active.svg",
   },
-  { id: "blog", label: "Blog", icon: "/icons/blog.svg", activeIcon: "/icons/blog-active.svg" },
+  // Blog hidden for now; put this back to show it in the header and phone menu:
+  // { id: "blog", label: "Blog", icon: "/icons/blog.svg", activeIcon: "/icons/blog-active.svg" },
 ];
 
 type Props = { active?: string; vertical?: boolean };
@@ -30,8 +31,10 @@ export function ActiveNavLinks({ vertical }: Omit<Props, "active">) {
 
 /** Header nav; `vertical` = the phone menu list. */
 export function NavLinks({ active, vertical = false }: Props) {
+  // Vertical (phone menu): the menu has no padding of its own; each link carries it (24px sides, 10px
+  // top + bottom = the 20px row spacing), so the tap target reaches the menu edge and the next row.
   return (
-    <nav className={vertical ? "flex flex-col items-start gap-7.5" : "flex items-center gap-12"}>
+    <nav className={vertical ? "flex flex-col items-start" : "flex items-center gap-12"}>
       {nav.map((item) => {
         const isActive = item.id === active;
         return (
@@ -40,7 +43,7 @@ export function NavLinks({ active, vertical = false }: Props) {
             href={`/${item.id}`}
             aria-current={isActive ? "page" : undefined}
             // Same lift as hoverLift, plus a color transition for the hover brighten.
-            className={`group flex items-center gap-3 text-2xl font-medium transition-[color,translate] duration-200 hover:-translate-y-1 ${isActive ? "text-[#f8f8f8]" : "text-[#f8f8f8]/70 hover:text-[#f8f8f8]"}`}
+            className={`group flex items-center gap-3 text-2xl font-medium ${vertical ? "px-9 py-3.75" : ""} transition-[color,translate] duration-200 hover:-translate-y-1 ${isActive ? "text-[#f8f8f8]" : "text-[#f8f8f8]/70 hover:text-[#f8f8f8]"}`}
           >
             {/* Dimmed and bright icons stacked; they crossfade on hover and when the link becomes active. */}
             <span className="relative flex">

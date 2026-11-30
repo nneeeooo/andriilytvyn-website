@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { MaskIcon } from "./mask-icon";
-import { ActiveNavLinks } from "./nav-links";
+import { ActiveNavLinks, NavLinks } from "./nav-links";
 import { pageBackground } from "./scroll-corners";
 
 /**
@@ -39,22 +39,23 @@ export function MobileMenu({ children }: { children: React.ReactNode }) {
   }, [open]);
 
   return (
-    <div className="relative z-40" style={open ? { background: pageBackground } : undefined}>
+    <div className="relative z-40">
       {children}
+      {/* Closed-state header bar (phone): page title + menu button. */}
       <div className="absolute top-9 left-9 flex h-9 items-center md:hidden">
         <Suspense fallback={<Title />}>
-          <RoutedTitle menuOpen={open} />
+          <RoutedTitle />
         </Suspense>
       </div>
       <button
         type="button"
-        aria-label={open ? "Close menu" : "Menu"}
+        aria-label="Menu"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen(true)}
         className="absolute top-9 right-9 flex cursor-pointer text-[#f8f8f8] md:hidden"
       >
-        <MaskIcon src={open ? "/icons/menu-close.svg" : "/icons/menu.svg"} size={36} />
+        <MaskIcon src="/icons/menu.svg" size={36} />
       </button>
       {/* Backdrop stays mounted so the dim + blur can fade both in and out; `visibility` (in the
           transition list) keeps it clickable only while open. */}
@@ -65,20 +66,37 @@ export function MobileMenu({ children }: { children: React.ReactNode }) {
           open ? "opacity-100 backdrop-blur-sm" : "invisible opacity-0 backdrop-blur-none"
         }`}
       />
-      {open && (
-        <>
-          {/* Click on a link (event bubbles up from the <a>) closes the menu. */}
-          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-          <div
-            id="mobile-menu"
-            onClick={() => setOpen(false)}
-            className="absolute inset-x-0 top-full px-9 pb-10.5 md:hidden"
-            style={{ background: pageBackground }}
-          >
-            <ActiveNavLinks vertical />
+      {/* The open menu: one sheet with its own header bar (name + close) and the links, laid over the
+          original header; the whole sheet slides down in from above the screen, and back up out (no fade). Always mounted so
+          it can animate out; `invisible` (in the transition list) keeps it out of tab order and clicks
+          when closed. Any link click inside (name, sections) closes it. */}
+      {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+      <div
+        id="mobile-menu"
+        onClick={(e) => (e.target as HTMLElement).closest("a, button") && setOpen(false)}
+        className={`absolute inset-x-0 top-0 pb-6.75 transition-[translate,visibility] duration-300 ease-out md:hidden ${
+          open ? "translate-y-0" : "invisible -translate-y-full"
+        }`}
+        style={{ background: pageBackground }}
+      >
+        <div className="flex min-h-30 items-start justify-between px-9 pt-9">
+          <div className="flex h-9 items-center">
+            <Title />
           </div>
-        </>
-      )}
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="flex cursor-pointer text-[#f8f8f8]"
+          >
+            <MaskIcon src="/icons/menu-close.svg" size={36} />
+          </button>
+        </div>
+        <div className="-mt-5.25">
+          <Suspense fallback={<NavLinks vertical />}>
+            <ActiveNavLinks vertical />
+          </Suspense>
+        </div>
+      </div>
     </div>
   );
 }
@@ -89,10 +107,9 @@ const sectionNames: Record<string, string> = {
   blog: "Blog",
 };
 
-/** Section from the first URL segment (main sections only, others show the name); the name while the menu is open. */
-function RoutedTitle({ menuOpen }: { menuOpen: boolean }) {
-  const segment = usePathname().split("/")[1];
-  return <Title section={menuOpen ? undefined : sectionNames[segment]} />;
+/** Section from the first URL segment (main sections only, others show the name). */
+function RoutedTitle() {
+  return <Title section={sectionNames[usePathname().split("/")[1]]} />;
 }
 
 /** Home: full name. Main sections: "AL > Section" breadcrumb. Menu open: full name. (Stretch Pro 18/18, gap 10.) */
@@ -108,7 +125,7 @@ function Title({ section }: { section?: string }) {
       <span className={text}>{section}</span>
     </span>
   ) : (
-    <Link href="/" className={text}>
+    <Link href="/" className={`flex ${text}`}>
       Andrii Lytvyn
     </Link>
   );
