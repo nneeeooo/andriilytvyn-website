@@ -20,15 +20,18 @@ const nav = [
   { id: "blog", label: "Blog", icon: "/icons/blog.svg", activeIcon: "/icons/blog-active.svg" },
 ];
 
+type Props = { active?: string; vertical?: boolean };
+
 /** Nav with the current section (first URL segment) highlighted. */
-export function ActiveNavLinks() {
+export function ActiveNavLinks({ vertical }: Omit<Props, "active">) {
   const section = usePathname().split("/")[1];
-  return <NavLinks active={section} />;
+  return <NavLinks active={section} vertical={vertical} />;
 }
 
-export function NavLinks({ active }: { active?: string }) {
+/** Header nav; `vertical` = the phone menu list. */
+export function NavLinks({ active, vertical = false }: Props) {
   return (
-    <nav className="flex items-center gap-12">
+    <nav className={vertical ? "flex flex-col items-start gap-7.5" : "flex items-center gap-12"}>
       {nav.map((item) => {
         const isActive = item.id === active;
         return (
@@ -43,12 +46,12 @@ export function NavLinks({ active }: { active?: string }) {
             <span className="relative flex">
               <RemImage
                 src={item.icon}
-                w={32}
+                w={vertical ? 24 : 32}
                 className={`transition-opacity duration-200 ${isActive ? "opacity-0" : "group-hover:opacity-0"}`}
               />
               <RemImage
                 src={item.activeIcon}
-                w={32}
+                w={vertical ? 24 : 32}
                 className={`absolute inset-0 transition-opacity duration-200 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
               />
             </span>
