@@ -8,6 +8,7 @@ import { SearchableList } from "./searchable-list";
 export function ProjectList({ projects }: { projects: ProjectsQueryResult }) {
   return (
     <SearchableList
+      key="projects"
       items={projects}
       matches={(project, q) =>
         [

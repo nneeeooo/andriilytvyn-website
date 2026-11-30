@@ -7,7 +7,11 @@ import { SearchableList } from "./searchable-list";
 /** `posts` come newest first. */
 export function BlogList({ posts }: { posts: PostsQueryResult }) {
   return (
-    <SearchableList items={posts} matches={(post, q) => !!post.title?.toLowerCase().includes(q)}>
+    <SearchableList
+      key="blog"
+      items={posts}
+      matches={(post, q) => !!post.title?.toLowerCase().includes(q)}
+    >
       {(visible) => (
         <ul className="grid grid-cols-3 gap-4">
           {visible.map((post) => (

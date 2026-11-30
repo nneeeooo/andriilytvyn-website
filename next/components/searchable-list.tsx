@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { RoundButton, SideActions, SortButton } from "./round-button";
 import { pageBackground, ScrollCorners } from "./scroll-corners";
 import { SearchBar } from "./search-bar";
@@ -16,7 +16,7 @@ type Props<T> = {
 };
 
 /**
- * List with the round side actions: search (?q= in the URL), filter (not wired yet) and sort.
+ * List with the round side actions: search (?q= in the URL) and sort.
  * Search params are unknown while prerendering, so the prerendered HTML is the unfiltered list.
  */
 export function SearchableList<T>(props: Props<T>) {
@@ -42,6 +42,16 @@ function ListView<T>({
   const [searchOpen, setSearchOpen] = useState(query !== "");
   const [openedByClick, setOpenedByClick] = useState(false);
   const [oldestFirst, setOldestFirst] = useState(false);
+
+  // Next keeps the state of pages you navigate away from (React <Activity>). Hiding runs this cleanup,
+  // so coming back shows the defaults: search closed, newest first.
+  useEffect(
+    () => () => {
+      setSearchOpen(false);
+      setOldestFirst(false);
+    },
+    [],
+  );
 
   const q = query.trim().toLowerCase();
   const found = q ? items.filter((item) => matches(item, q)) : items;
@@ -93,7 +103,6 @@ function ListView<T>({
           active={searchOpen}
           onClick={toggleSearch}
         />
-        <RoundButton icon="/icons/filter.svg" label="Filter" />
         <SortButton oldestFirst={oldestFirst} onToggle={() => setOldestFirst((v) => !v)} />
       </SideActions>
     </div>
