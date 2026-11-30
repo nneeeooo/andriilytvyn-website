@@ -6,11 +6,12 @@ import { sanityFetch } from "@/sanity/fetch";
 import { creosQuery } from "@/sanity/queries";
 
 export const categories = [
-  { slug: "ai-video", label: "AI video", icon: "/icons/ai-video.svg" },
-  { slug: "static-creo", label: "Static creo", icon: "/icons/static-creo.svg" },
-  { slug: "ai-images", label: "AI images", icon: "/icons/ai-images.svg" },
-  { slug: "print-media", label: "Print media", icon: "/icons/print-media.svg" },
-] as const satisfies { slug: string; label: string; icon: string }[];
+  { slug: "ai-video", label: "AI video", icon: "/icons/ai-video.svg", columns: 4 },
+  { slug: "static-creo", label: "Static creo", icon: "/icons/static-creo.svg", columns: 4 },
+  { slug: "ai-images", label: "AI images", icon: "/icons/ai-images.svg", columns: 4 },
+  { slug: "print-media", label: "Print media", icon: "/icons/print-media.svg", columns: 3 },
+  { slug: "stickers", label: "Stickers", icon: "/icons/stickers.svg", columns: 2 },
+] as const satisfies { slug: string; label: string; icon: string; columns: number }[];
 
 export type CategorySlug = (typeof categories)[number]["slug"];
 
@@ -42,7 +43,7 @@ export async function Portfolio({ category }: { category: CategorySlug }) {
         </nav>
       </div>
 
-      <CreoGrid key={current.slug} creos={creos} />
+      <CreoGrid key={current.slug} creos={creos} columns={current.columns} />
     </div>
   );
 }

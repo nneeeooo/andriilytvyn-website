@@ -5,6 +5,7 @@ export const creoCategories = [
   { title: "Static creo", value: "static-creo" },
   { title: "AI images", value: "ai-images" },
   { title: "Print media", value: "print-media" },
+  { title: "Stickers", value: "stickers" },
 ];
 
 export const creo = defineType({

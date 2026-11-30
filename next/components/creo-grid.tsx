@@ -8,25 +8,32 @@ import { ScrollCorners } from "./scroll-corners";
 import type { CreosQueryResult } from "@/sanity/types";
 
 /** Creo grid with the round sort-order toggle. `creos` come newest first. */
-export function CreoGrid({ creos }: { creos: CreosQueryResult }) {
+export function CreoGrid({ creos, columns }: { creos: CreosQueryResult; columns: number }) {
   const [oldestFirst, setOldestFirst] = useState(false);
   const sorted = oldestFirst ? creos.toReversed() : creos;
+
+  // Next keeps the state of pages you navigate away from (React <Activity>); reset the sort when hidden.
+  useEffect(() => () => setOldestFirst(false), []);
 
   return (
     <>
       {sorted.length > 0 ? (
         <div>
           <ScrollCorners edge="top" radius="0.75rem" />
-          {/* Masonry that keeps reading order across rows: item i goes to column i % 4
+          {/* Masonry that keeps reading order across rows: item i goes to column i % columns
               (CSS `columns` would fill each column top to bottom instead). */}
           <div className="flex items-start gap-4">
-            {[0, 1, 2, 3].map((col) => (
+            {Array.from({ length: columns }, (_, col) => (
               <ul key={col} className="flex flex-1 flex-col gap-4">
                 {sorted
-                  .filter((_, i) => i % 4 === col)
+                  .filter((_, i) => i % columns === col)
                   .map((creo) => (
                     <li key={creo._id}>
-                      <CreoMedia creo={creo} priority={sorted.indexOf(creo) < 4} />
+                      <CreoMedia
+                        creo={creo}
+                        priority={sorted.indexOf(creo) < columns}
+                        columns={columns}
+                      />
                     </li>
                   ))}
               </ul>
@@ -46,7 +53,15 @@ export function CreoGrid({ creos }: { creos: CreosQueryResult }) {
 }
 
 /** Clicking a creo opens it in a larger overlay: the video if it has a Vimeo link, else the image. */
-function CreoMedia({ creo, priority }: { creo: CreosQueryResult[number]; priority: boolean }) {
+function CreoMedia({
+  creo,
+  priority,
+  columns,
+}: {
+  creo: CreosQueryResult[number];
+  priority: boolean;
+  columns: number;
+}) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const src = vimeoSrc(creo.vimeo);
@@ -73,7 +88,7 @@ function CreoMedia({ creo, priority }: { creo: CreosQueryResult[number]; priorit
       alt={creo.title ?? ""}
       width={width}
       height={height}
-      sizes="22rem"
+      sizes={`${66 / columns}rem`}
       priority={priority}
       className="h-auto w-full rounded-xl"
     />

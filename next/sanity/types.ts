@@ -151,7 +151,7 @@ export type Creo = {
   _updatedAt: string;
   _rev: string;
   title?: string;
-  category?: "ai-video" | "static-creo" | "ai-images" | "print-media";
+  category?: "ai-video" | "static-creo" | "ai-images" | "print-media" | "stickers";
   image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
