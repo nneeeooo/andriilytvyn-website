@@ -8,14 +8,16 @@ const link = "underline underline-offset-4 hover:text-[#f8f8f8]";
 
 export default function PrivacyPolicyPage() {
   return (
-    <article className="flex max-w-[50rem] flex-col gap-12 text-2xl leading-7 font-medium text-[#f8f8f8]/80">
+    <article className="flex max-w-220 flex-col gap-12 text-2xl leading-7 font-medium text-[#f8f8f8]/80">
       <header className="flex flex-col gap-4">
         <h1 className="text-5xl leading-none font-semibold text-[#f8f8f8]">Privacy Policy</h1>
         <p className="text-white/50">Last updated: November 28, 2026</p>
       </header>
 
       <p>
-        This is the personal website of Andrii Lytvyn. Questions:{" "}
+        This is the personal website of Andrii Lytvyn.
+        <br />
+        Questions:{" "}
         <a href={`mailto:${email}`} className={link}>
           {email}
         </a>
@@ -45,7 +47,9 @@ export default function PrivacyPolicyPage() {
 
       <Section title="Your rights">
         <p>
-          If you are in the EU or UK, you can ask to access or delete data about you. Email{" "}
+          If you are in the EU or UK, you can ask to access or delete data about you.
+          <br />
+          Email{" "}
           <a href={`mailto:${email}`} className={link}>
             {email}
           </a>
