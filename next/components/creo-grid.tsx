@@ -45,11 +45,11 @@ export function CreoGrid({
   return (
     <>
       {/* Desktop: only the sort button, right of the content, pinned while scrolling. */}
-      <div className="relative z-20 flex flex-wrap items-start gap-x-2.25 pb-6 md:sticky md:top-1 md:flex-nowrap md:pb-0">
+      <div className="relative z-20 flex flex-wrap items-start gap-x-2.25 gap-y-3 pb-6 min-[900px]:sticky min-[900px]:top-1 min-[900px]:flex-nowrap min-[900px]:pb-0">
         <SideActions>
           <SortButton oldestFirst={oldestFirst} onToggle={() => setOldestFirst((v) => !v)} />
         </SideActions>
-        <div className="contents md:hidden">{filters}</div>
+        <div className="contents min-[900px]:hidden">{filters}</div>
       </div>
       {sorted.length > 0 ? (
         <div>

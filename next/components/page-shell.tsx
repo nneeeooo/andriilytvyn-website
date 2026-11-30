@@ -27,7 +27,8 @@ export function PageShell({ children }: { children: React.ReactNode }) {
           id="page-scroll"
           className="-mx-56 min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-56"
         >
-          <div className="flex min-h-full flex-col px-9 pt-1 md:px-18">
+          {/* 900px–wide: 5.5rem side padding fits the round side buttons (1rem gap + 3.625rem + hover grow). */}
+          <div className="flex min-h-full flex-col px-9 pt-1 md:px-18 min-[900px]:max-wide:px-22">
             <main className="flex flex-1 flex-col">{children}</main>
             {/* Phone: on every page, the hair pig peeks out from behind the footer. */}
             <div className="flex flex-col items-center gap-4.5 overflow-hidden pt-16 md:hidden">

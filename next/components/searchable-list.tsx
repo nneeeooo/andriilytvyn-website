@@ -72,14 +72,14 @@ function ListView<T>({
           gap) hides items scrolling under it, and a second set of corners rounds the list edge right below. */}
       <div
         className={`sticky top-1 z-20 flex items-start gap-3 before:absolute before:inset-x-0 before:-top-1 before:bottom-0 before:-z-10 before:[background:var(--page-bg)] ${
-          searchOpen ? "pb-6 md:pb-4" : "pb-6 md:pb-0 md:before:hidden"
+          searchOpen ? "pb-6 min-[900px]:pb-4" : "pb-6 min-[900px]:pb-0 min-[900px]:before:hidden"
         }`}
         style={{ "--page-bg": pageBackground } as React.CSSProperties}
       >
         <SideActions>
           {/* Phone: the search field is always shown, so only desktop gets the toggle. */}
           <RoundButton
-            className="max-md:hidden"
+            className="max-[900px]:hidden"
             icon={searchOpen ? "/icons/close.svg" : "/icons/search.svg"}
             label={searchOpen ? "Close search" : "Search"}
             active={searchOpen}
@@ -93,7 +93,7 @@ function ListView<T>({
           onChange={(v) => setQuery?.(v)}
           focusWhenOpened={openedByClick}
         />
-        <div className={`absolute inset-x-0 -bottom-1 ${searchOpen ? "" : "md:hidden"}`}>
+        <div className={`absolute inset-x-0 -bottom-1 ${searchOpen ? "" : "min-[900px]:hidden"}`}>
           <ScrollCorners edge="top" radius="1rem" />
         </div>
       </div>

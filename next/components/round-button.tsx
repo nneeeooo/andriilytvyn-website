@@ -2,12 +2,12 @@ import { hoverGrow } from "./hover";
 import { MaskIcon } from "./mask-icon";
 
 /**
- * Round action buttons. From md: a column just right of the content, in the page padding (place inside a sticky
+ * Round action buttons. From 900px: a column just right of the content, in the page padding (place inside a sticky
  * toolbar so it stays in view). Phone: a row at the start of that toolbar.
  */
 export function SideActions({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex shrink-0 gap-3 md:absolute md:top-0 md:left-full md:ml-2 md:flex-col md:gap-4 wide:ml-4">
+    <div className="flex shrink-0 gap-3 min-[900px]:absolute min-[900px]:top-0 min-[900px]:left-full min-[900px]:ml-4 min-[900px]:flex-col min-[900px]:gap-4">
       {children}
     </div>
   );
@@ -38,7 +38,11 @@ export function SortButton({
       label={oldestFirst ? "Sorted oldest first" : "Sorted newest first"}
       active={oldestFirst}
       flip={oldestFirst}
-      onClick={onToggle}
+      // New order starts at the top: scroll the page area (PageShell) back up.
+      onClick={() => {
+        onToggle();
+        document.getElementById("page-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
+      }}
     />
   );
 }
