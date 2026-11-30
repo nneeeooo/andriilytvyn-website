@@ -4,7 +4,7 @@ export const creoCategories = [
   { title: "AI video", value: "ai-video" },
   { title: "Static creo", value: "static-creo" },
   { title: "AI images", value: "ai-images" },
-  { title: "Print media", value: "print-media" },
+  { title: "Posters", value: "posters" },
   { title: "Stickers", value: "stickers" },
 ];
 
