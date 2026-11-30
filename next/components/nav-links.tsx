@@ -55,7 +55,15 @@ export function NavLinks({ active, vertical = false }: Props) {
                 className={`absolute inset-0 transition-opacity duration-200 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
               />
             </span>
-            {item.label}
+            <span
+              className={
+                isActive
+                  ? "underline decoration-wavy decoration-1 underline-offset-[0.35em]"
+                  : undefined
+              }
+            >
+              {item.label}
+            </span>
           </Link>
         );
       })}

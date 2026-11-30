@@ -89,13 +89,13 @@ const sectionNames: Record<string, string> = {
   blog: "Blog",
 };
 
-/** Section from the first URL segment (main sections only, others show the name); "Menu" while open. */
+/** Section from the first URL segment (main sections only, others show the name); the name while the menu is open. */
 function RoutedTitle({ menuOpen }: { menuOpen: boolean }) {
   const segment = usePathname().split("/")[1];
-  return <Title section={menuOpen ? "Menu" : sectionNames[segment]} />;
+  return <Title section={menuOpen ? undefined : sectionNames[segment]} />;
 }
 
-/** Home: full name. Elsewhere: "AL > Section" breadcrumb (Figma: Stretch Pro 18/18, gap 10). */
+/** Home: full name. Main sections: "AL > Section" breadcrumb. Menu open: full name. (Stretch Pro 18/18, gap 10.) */
 function Title({ section }: { section?: string }) {
   const text =
     "font-(family-name:--font-stretch-pro) text-[1.6875rem] leading-[1.6875rem] text-[#f8f8f8]";
