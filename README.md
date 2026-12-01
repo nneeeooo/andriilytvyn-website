@@ -9,15 +9,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-2b2b2b?style=flat&logo=typescript&logoColor=3178C6" alt="TypeScript">
   <img src="https://img.shields.io/badge/Bun-2b2b2b?style=flat&logo=bun&logoColor=FBF0DF" alt="Bun">
-  <img src="https://img.shields.io/badge/Next.js_16-2b2b2b?style=flat&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/TypeScript-2b2b2b?style=flat&logo=typescript&logoColor=3178C6" alt="TypeScript">
   <img src="https://img.shields.io/badge/React_19-2b2b2b?style=flat&logo=react&logoColor=61DAFB" alt="React 19">
+  <img src="https://img.shields.io/badge/Next.js_16-2b2b2b?style=flat&logo=nextdotjs&logoColor=white" alt="Next.js 16">
   <img src="https://img.shields.io/badge/Tailwind_CSS_v4-2b2b2b?style=flat&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS v4">
+  <img src="docs/oxlint-badge.svg" alt="oxlint">
+  <br>
+  <img src="https://img.shields.io/badge/Vercel-2b2b2b?style=flat&logo=vercel&logoColor=white" alt="Vercel">
   <img src="https://img.shields.io/badge/Sanity-2b2b2b?style=flat&logo=sanity&logoColor=F03E2F" alt="Sanity">
   <img src="https://img.shields.io/badge/Vimeo-2b2b2b?style=flat&logo=vimeo&logoColor=1AB7EA" alt="Vimeo">
-  <img src="docs/oxlint-badge.svg" alt="oxlint">
-  <img src="https://img.shields.io/badge/Vercel-2b2b2b?style=flat&logo=vercel&logoColor=white" alt="Vercel">
 </p>
 
 ---
