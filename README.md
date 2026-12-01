@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="docs/cover.webp" alt="Andrii Lytvyn" width="720">
+</p>
 
-## Getting Started
+<h1 align="center">Andrii Lytvyn — personal website</h1>
 
-First, run the development server:
+<p align="center">
+  Portfolio of ad creatives and AI video, side projects and a blog.
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Bun-000000?style=flat&logo=bun&logoColor=white" alt="Bun">
+  <img src="https://img.shields.io/badge/Next.js_16-000000?style=flat&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/-React_19-2b2b2b?style=flat&logo=react&logoColor=white&labelColor=149ECA" alt="React 19">
+  <img src="https://img.shields.io/badge/-Tailwind_CSS_v4-2b2b2b?style=flat&logo=tailwindcss&logoColor=white&labelColor=06B6D4" alt="Tailwind CSS v4">
+  <img src="https://img.shields.io/badge/Sanity-F03E2F?style=flat&logo=sanity&logoColor=white" alt="Sanity">
+  <img src="https://img.shields.io/badge/-Vimeo-2b2b2b?style=flat&logo=vimeo&logoColor=white&labelColor=1AB7EA" alt="Vimeo">
+  <img src="https://img.shields.io/badge/-oxlint-2b2b2b?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDYiIHZpZXdCb3g9IjAgMCA0OCA0NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMwLjMxNjQgNi43ODg2M0MzMC4zMTY0IDguMDM4MDUgMzEuMzI4OSA5LjA1MDUxIDMyLjU3ODMgOS4wNTA1MUg0MS4xNjA1QzQyLjE2ODcgOS4wNTA1MSA0Mi42NzI3IDEwLjI2OTggNDEuOTU5NyAxMC45ODA2TDMwLjk3NzcgMjEuOTYyNkMzMC41NTM0IDIyLjM4NyAzMC4zMTQzIDIyLjk2MjEgMzAuMzE0MyAyMy41NjMxVjI3LjMxNzhDMzAuMzE0MyAyOC44Nzk2IDMxLjg2MzEgMjkuOTYzMiAzMy4yMzMyIDI5LjIxNzhDMzQuNjI5MSAyOC40NTk2IDM1LjkyOCAyNy41NDE5IDM3LjEwMiAyNi40OTA2QzM3LjU2NzMgMjYuMDc0OSAzOC4yODI1IDI2LjA3MDYgMzguNzI0MSAyNi41MTQzTDQ2LjcyMjUgMzQuNTEyOEM0Ny4xNjQyIDM0Ljk1NDQgNDcuMTY2MyAzNS42NzE3IDQ2LjcwOTYgMzYuMDk4MkM0MC42NDM1IDQxLjc3NDUgMzIuNDkgNDUuMjUxMyAyMy41MjY1IDQ1LjI1MTNDMTQuNTYzIDQ1LjI1MTMgNi40MDk0NyA0MS43NzQ1IDAuMzQzMzMyIDM2LjA5ODJDLTAuMTEzMzUxIDM1LjY3MTcgLTAuMTExMTk3IDM0Ljk1NDQgMC4zMzA0MDggMzQuNTEyOEw4LjMyODgzIDI2LjUxNDNDOC43NzA0NCAyNi4wNzI3IDkuNDg1NjMgMjYuMDc0OSA5Ljk1MDkyIDI2LjQ5MDZDMTEuMTI0OSAyNy41NDE5IDEyLjQyMzkgMjguNDU5NiAxMy44MTk4IDI5LjIxNzhDMTUuMTkyIDI5Ljk2MzIgMTYuNzM4NyAyOC44Nzk2IDE2LjczODcgMjcuMzE3OFYyMy41NjMxQzE2LjczODcgMjIuOTYyMSAxNi40OTk2IDIyLjM4NyAxNi4wNzUyIDIxLjk2MjZMNS4wOTMyNyAxMC45ODA2QzQuMzgwMjQgMTAuMjY3NiA0Ljg4NDMyIDkuMDUwNTEgNS44OTI0NyA5LjA1MDUxSDE0LjQ3NDdDMTUuNzI0MSA5LjA1MDUxIDE2LjczNjYgOC4wMzgwNSAxNi43MzY2IDYuNzg4NjNWMS4xMzE3OUMxNi43MzY2IDAuNTA3MDg0IDE3LjI0MjggMC4wMDA4NTQ0OTIgMTcuODY3NSAwLjAwMDg1NDQ5MkgyOS4xNzlDMjkuODAzNyAwLjAwMDg1NDQ5MiAzMC4zMSAwLjUwNzA4NCAzMC4zMSAxLjEzMTc5VjYuNzg4NjNIMzAuMzE2NFoiIGZpbGw9IiMzMkYzRUYiLz4KPG1hc2sgaWQ9Im1hc2swXzIwMDJfMTcyMzUiIHN0eWxlPSJtYXNrLXR5cGU6YWxwaGEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0NiI+CjxwYXRoIGQ9Ik0zMC4zMTY0IDYuNzg3NzhDMzAuMzE2NCA4LjAzNzIgMzEuMzI4OSA5LjA0OTY2IDMyLjU3ODMgOS4wNDk2Nkg0MS4xNjA1QzQyLjE2ODcgOS4wNDk2NiA0Mi42NzI3IDEwLjI2ODkgNDEuOTU5NyAxMC45Nzk4TDMwLjk3NzcgMjEuOTYxN0MzMC41NTM0IDIyLjM4NjEgMzAuMzE0MyAyMi45NjEzIDMwLjMxNDMgMjMuNTYyM1YyNy4zMTdDMzAuMzE0MyAyOC44Nzg4IDMxLjg2MzEgMjkuOTYyMyAzMy4yMzMyIDI5LjIxN0MzNC42MjkxIDI4LjQ1ODcgMzUuOTI4IDI3LjU0MSAzNy4xMDIgMjYuNDg5OEMzNy41NjczIDI2LjA3NCAzOC4yODI1IDI2LjA2OTcgMzguNzI0MSAyNi41MTM1TDQ2LjcyMjUgMzQuNTExOUM0Ny4xNjQyIDM0Ljk1MzUgNDcuMTY2MyAzNS42NzA5IDQ2LjcwOTYgMzYuMDk3NEM0MC42NDM1IDQxLjc3MzYgMzIuNDkgNDUuMjUwNCAyMy41MjY1IDQ1LjI1MDRDMTQuNTYzIDQ1LjI1MDQgNi40MDk0NyA0MS43NzM2IDAuMzQzMzMyIDM2LjA5NzRDLTAuMTEzMzUxIDM1LjY3MDkgLTAuMTExMTk3IDM0Ljk1MzUgMC4zMzA0MDggMzQuNTExOUw4LjMyODgzIDI2LjUxMzVDOC43NzA0NCAyNi4wNzE5IDkuNDg1NjMgMjYuMDc0IDkuOTUwOTIgMjYuNDg5OEMxMS4xMjQ5IDI3LjU0MSAxMi40MjM5IDI4LjQ1ODcgMTMuODE5OCAyOS4yMTdDMTUuMTkyIDI5Ljk2MjMgMTYuNzM4NyAyOC44Nzg4IDE2LjczODcgMjcuMzE3VjIzLjU2MjNDMTYuNzM4NyAyMi45NjEzIDE2LjQ5OTYgMjIuMzg2MSAxNi4wNzUyIDIxLjk2MTdMNS4wOTMyNyAxMC45Nzk4QzQuMzgwMjQgMTAuMjY2OCA0Ljg4NDMyIDkuMDQ5NjYgNS44OTI0NyA5LjA0OTY2SDE0LjQ3NDdDMTUuNzI0MSA5LjA0OTY2IDE2LjczNjYgOC4wMzcyIDE2LjczNjYgNi43ODc3OFYxLjEzMDk0QzE2LjczNjYgMC41MDYyMjkgMTcuMjQyOCAwIDE3Ljg2NzUgMEgyOS4xNzlDMjkuODAzNyAwIDMwLjMxIDAuNTA2MjI5IDMwLjMxIDEuMTMwOTRWNi43ODc3OEgzMC4zMTY0WiIgZmlsbD0iI0Q5RDlEOSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfMjAwMl8xNzIzNSkiPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyMF9mXzIwMDJfMTcyMzUpIj4KPGVsbGlwc2UgY3g9IjQuNjE3ODEiIGN5PSIyMS41MDA4IiByeD0iNC42MTc4MSIgcnk9IjIxLjUwMDgiIHRyYW5zZm9ybT0ibWF0cml4KDAgLTEgLTEgMCA0NC44OTg0IDUwLjU5MzkpIiBmaWxsPSIjQUVGRkZCIi8+CjwvZz4KPGcgZmlsdGVyPSJ1cmwoI2ZpbHRlcjFfZl8yMDAyXzE3MjM1KSI+CjxlbGxpcHNlIGN4PSI0LjYxNzgxIiBjeT0iMjEuNTAwOCIgcng9IjQuNjE3ODEiIHJ5PSIyMS41MDA4IiB0cmFuc2Zvcm09Im1hdHJpeCgtMC4zNjkwOTcgLTAuOTI5MzkxIC0wLjkyOTM5MSAwLjM2OTA5NyA2My4yNyA0MC4zNjc2KSIgZmlsbD0iIzAwRkY4OCIvPgo8L2c+CjxnIGZpbHRlcj0idXJsKCNmaWx0ZXIyX2ZfMjAwMl8xNzIzNSkiPgo8ZWxsaXBzZSBjeD0iNS4yMDEyNyIgY3k9IjQ0LjAxMTciIHJ4PSI0LjYxNzgxIiByeT0iMjEuNTAwOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTY4LjM0MDEgNS4yMDEyNyA0NC4wMTE3KSIgZmlsbD0iIzE5NUVGRiIvPgo8L2c+CjxnIGZpbHRlcj0idXJsKCNmaWx0ZXIzX2ZfMjAwMl8xNzIzNSkiPgo8ZWxsaXBzZSBjeD0iMzEuOTI3NSIgY3k9IjI4Ljg5MTkiIHJ4PSIzLjcxNTE2IiByeT0iNi4yNjgyMSIgdHJhbnNmb3JtPSJyb3RhdGUoLTEzNS4xOTcgMzEuOTI3NSAyOC44OTE5KSIgZmlsbD0iI0FFRkZGQiIvPgo8L2c+CjxnIGZpbHRlcj0idXJsKCNmaWx0ZXI0X2ZfMjAwMl8xNzIzNSkiPgo8ZWxsaXBzZSBjeD0iMzMuODQyNSIgY3k9IjI1LjQ0NTQiIHJ4PSIzLjcxNTE2IiByeT0iNi4yNjgyMSIgdHJhbnNmb3JtPSJyb3RhdGUoLTEzNS4xOTcgMzMuODQyNSAyNS40NDU0KSIgZmlsbD0iIzE5NUVGRiIvPgo8L2c+CjxnIGZpbHRlcj0idXJsKCNmaWx0ZXI1X2ZfMjAwMl8xNzIzNSkiPgo8ZWxsaXBzZSBjeD0iMzMuNDU5MiIgY3k9IjYuMjk3MiIgcng9IjMuNzE1MTYiIHJ5PSI2LjI2ODIxIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTM1LjE5NyAzMy40NTkyIDYuMjk3MikiIGZpbGw9IiNBRUZGRkIiLz4KPC9nPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyNl9mXzIwMDJfMTcyMzUpIj4KPGVsbGlwc2UgY3g9IjM0LjYwODIiIGN5PSI0Ljc2NTQ2IiByeD0iMy43MTUxNiIgcnk9IjYuMjY4MjEiIHRyYW5zZm9ybT0icm90YXRlKC0xMzUuMTk3IDM0LjYwODIgNC43NjU0NikiIGZpbGw9IiMxOTVFRkYiLz4KPC9nPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyN19mXzIwMDJfMTcyMzUpIj4KPGVsbGlwc2UgY3g9IjMuNzE1MTYiIGN5PSI2LjI2ODIxIiByeD0iMy43MTUxNiIgcnk9IjYuMjY4MjEiIHRyYW5zZm9ybT0ibWF0cml4KDAuNzA5NTMyIC0wLjcwNDY3MyAtMC43MDQ2NzMgLTAuNzA5NTMyIDE3LjI0MTIgMzYuNzIzNCkiIGZpbGw9IiNBRUZGRkIiLz4KPC9nPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyOF9mXzIwMDJfMTcyMzUpIj4KPGVsbGlwc2UgY3g9IjMuNzE1MTYiIGN5PSI2LjI2ODIxIiByeD0iMy43MTUxNiIgcnk9IjYuMjY4MjEiIHRyYW5zZm9ybT0ibWF0cml4KDAuNzA5NTMyIC0wLjcwNDY3MyAtMC43MDQ2NzMgLTAuNzA5NTMyIDE0LjU2MDEgMzMuMjc2OSkiIGZpbGw9IiMxOTVFRkYiLz4KPC9nPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyOV9mXzIwMDJfMTcyMzUpIj4KPGVsbGlwc2UgY3g9IjMuNzE1MTYiIGN5PSI2LjI2ODIxIiByeD0iMy43MTUxNiIgcnk9IjYuMjY4MjEiIHRyYW5zZm9ybT0ibWF0cml4KDAuNzA5NTMyIC0wLjcwNDY3MyAtMC43MDQ2NzMgLTAuNzA5NTMyIDE0LjU2MDEgMTMuMzYyNykiIGZpbGw9IiNBRUZGRkIiLz4KPC9nPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyMTBfZl8yMDAyXzE3MjM1KSI+CjxlbGxpcHNlIGN4PSIzLjcxNTE2IiBjeT0iNi4yNjgyMSIgcng9IjMuNzE1MTYiIHJ5PSI2LjI2ODIxIiB0cmFuc2Zvcm09Im1hdHJpeCgwLjcwOTUzMiAtMC43MDQ2NzMgLTAuNzA0NjczIC0wLjcwOTUzMiAxNC4xNzc3IDExLjA2NTEpIiBmaWxsPSIjMTk1RUZGIi8+CjwvZz4KPGcgZmlsdGVyPSJ1cmwoI2ZpbHRlcjExX2ZfMjAwMl8xNzIzNSkiPgo8ZWxsaXBzZSBjeD0iMy43MTUxNiIgY3k9IjExLjk0OSIgcng9IjMuNzE1MTYiIHJ5PSIxMS45NDkiIHRyYW5zZm9ybT0ibWF0cml4KDAuNzA5NTMyIC0wLjcwNDY3MyAtMC43MDQ2NzMgLTAuNzA5NTMyIDE0Ljk0MzQgMjguNjgxMikiIGZpbGw9IiMxOTVFRkYiLz4KPC9nPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyMTJfZl8yMDAyXzE3MjM1KSI+CjxlbGxpcHNlIGN4PSIzOC45OTQ2IiBjeT0iMTQuNTIxMiIgcng9IjMuNzE1MTYiIHJ5PSIxMS45NDkiIHRyYW5zZm9ybT0icm90YXRlKC0xMzUuMTk3IDM4Ljk5NDYgMTQuNTIxMikiIGZpbGw9IiMwMEZGODgiLz4KPC9nPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyMTNfZl8yMDAyXzE3MjM1KSI+CjxlbGxpcHNlIGN4PSI0LjYxNzgxIiBjeT0iMjEuNTAwOCIgcng9IjQuNjE3ODEiIHJ5PSIyMS41MDA4IiB0cmFuc2Zvcm09Im1hdHJpeCgwIC0xIC0xIDAgNDQuODk4NCA1Mi41MDg3KSIgZmlsbD0iIzE5NUVGRiIvPgo8L2c+CjwvZz4KPGRlZnM+CjxmaWx0ZXIgaWQ9ImZpbHRlcjBfZl8yMDAyXzE3MjM1IiB4PSItNy4yOTQxNCIgeT0iMzIuMTY3MiIgd2lkdGg9IjYxLjM4MzciIGhlaWdodD0iMjcuNjE3OCIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgo8ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSIvPgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI0LjU5NTU2IiByZXN1bHQ9ImVmZmVjdDFfZm9yZWdyb3VuZEJsdXJfMjAwMl8xNzIzNSIvPgo8L2ZpbHRlcj4KPGZpbHRlciBpZD0iZmlsdGVyMV9mXzIwMDJfMTcyMzUiIHg9IjEyLjMzNTMiIHk9IjI1Ljc5NjgiIHdpZHRoPSI1OC40OTUiIGhlaWdodD0iMzYuNDI5OCIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgo8ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSIvPgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI0LjU5NTU2IiByZXN1bHQ9ImVmZmVjdDFfZm9yZWdyb3VuZEJsdXJfMjAwMl8xNzIzNSIvPgo8L2ZpbHRlcj4KPGZpbHRlciBpZD0iZmlsdGVyMl9mXzIwMDJfMTcyMzUiIHg9Ii0yNC4wNDYxIiB5PSIyNS43OTY4IiB3aWR0aD0iNTguNDk1IiBoZWlnaHQ9IjM2LjQyOTgiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNC41OTU1NiIgcmVzdWx0PSJlZmZlY3QxX2ZvcmVncm91bmRCbHVyXzIwMDJfMTcyMzUiLz4KPC9maWx0ZXI+CjxmaWx0ZXIgaWQ9ImZpbHRlcjNfZl8yMDAyXzE3MjM1IiB4PSIxNy41OTE2IiB5PSIxNC41MzkyIiB3aWR0aD0iMjguNjcxOCIgaGVpZ2h0PSIyOC43MDU1IiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+CjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9InNoYXBlIi8+CjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjQuNTk1NTYiIHJlc3VsdD0iZWZmZWN0MV9mb3JlZ3JvdW5kQmx1cl8yMDAyXzE3MjM1Ii8+CjwvZmlsdGVyPgo8ZmlsdGVyIGlkPSJmaWx0ZXI0X2ZfMjAwMl8xNzIzNSIgeD0iMTkuNTA2NiIgeT0iMTEuMDkyNyIgd2lkdGg9IjI4LjY3MTgiIGhlaWdodD0iMjguNzA1NSIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgo8ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSIvPgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI0LjU5NTU2IiByZXN1bHQ9ImVmZmVjdDFfZm9yZWdyb3VuZEJsdXJfMjAwMl8xNzIzNSIvPgo8L2ZpbHRlcj4KPGZpbHRlciBpZD0iZmlsdGVyNV9mXzIwMDJfMTcyMzUiIHg9IjE5LjEyMzMiIHk9Ii04LjA1NTQ5IiB3aWR0aD0iMjguNjcxOCIgaGVpZ2h0PSIyOC43MDU1IiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+CjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9InNoYXBlIi8+CjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjQuNTk1NTYiIHJlc3VsdD0iZWZmZWN0MV9mb3JlZ3JvdW5kQmx1cl8yMDAyXzE3MjM1Ii8+CjwvZmlsdGVyPgo8ZmlsdGVyIGlkPSJmaWx0ZXI2X2ZfMjAwMl8xNzIzNSIgeD0iMjAuMjcyMyIgeT0iLTkuNTg3MjMiIHdpZHRoPSIyOC42NzE4IiBoZWlnaHQ9IjI4LjcwNTUiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNC41OTU1NiIgcmVzdWx0PSJlZmZlY3QxX2ZvcmVncm91bmRCbHVyXzIwMDJfMTcyMzUiLz4KPC9maWx0ZXI+CjxmaWx0ZXIgaWQ9ImZpbHRlcjdfZl8yMDAyXzE3MjM1IiB4PSIxLjEyNDMyIiB5PSIxNS4zMDUyIiB3aWR0aD0iMjguNjcxOCIgaGVpZ2h0PSIyOC43MDU1IiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+CjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9InNoYXBlIi8+CjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjQuNTk1NTYiIHJlc3VsdD0iZWZmZWN0MV9mb3JlZ3JvdW5kQmx1cl8yMDAyXzE3MjM1Ii8+CjwvZmlsdGVyPgo8ZmlsdGVyIGlkPSJmaWx0ZXI4X2ZfMjAwMl8xNzIzNSIgeD0iLTEuNTU2ODQiIHk9IjExLjg1ODciIHdpZHRoPSIyOC42NzE4IiBoZWlnaHQ9IjI4LjcwNTUiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNC41OTU1NiIgcmVzdWx0PSJlZmZlY3QxX2ZvcmVncm91bmRCbHVyXzIwMDJfMTcyMzUiLz4KPC9maWx0ZXI+CjxmaWx0ZXIgaWQ9ImZpbHRlcjlfZl8yMDAyXzE3MjM1IiB4PSItMS41NTY4NCIgeT0iLTguMDU1NDkiIHdpZHRoPSIyOC42NzE4IiBoZWlnaHQ9IjI4LjcwNTUiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNC41OTU1NiIgcmVzdWx0PSJlZmZlY3QxX2ZvcmVncm91bmRCbHVyXzIwMDJfMTcyMzUiLz4KPC9maWx0ZXI+CjxmaWx0ZXIgaWQ9ImZpbHRlcjEwX2ZfMjAwMl8xNzIzNSIgeD0iLTEuOTM5MTYiIHk9Ii0xMC4zNTMxIiB3aWR0aD0iMjguNjcxOCIgaGVpZ2h0PSIyOC43MDU1IiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+CjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+CjxmZUJsZW5kIG1vZGU9Im5vcm1hbCIgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9InNoYXBlIi8+CjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjQuNTk1NTYiIHJlc3VsdD0iZWZmZWN0MV9mb3JlZ3JvdW5kQmx1cl8yMDAyXzE3MjM1Ii8+CjwvZmlsdGVyPgo8ZmlsdGVyIGlkPSJmaWx0ZXIxMV9mXzIwMDJfMTcyMzUiIHg9Ii04Ljg1NzYyIiB5PSItMC40ODE3NjMiIHdpZHRoPSIzNi4wMzM2IiBoZWlnaHQ9IjM2LjEzMzQiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNC41OTU1NiIgcmVzdWx0PSJlZmZlY3QxX2ZvcmVncm91bmRCbHVyXzIwMDJfMTcyMzUiLz4KPC9maWx0ZXI+CjxmaWx0ZXIgaWQ9ImZpbHRlcjEyX2ZfMjAwMl8xNzIzNSIgeD0iMjAuOTc3OCIgeT0iLTMuNTQ1NDgiIHdpZHRoPSIzNi4wMzM2IiBoZWlnaHQ9IjM2LjEzMzQiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0ic2hhcGUiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNC41OTU1NiIgcmVzdWx0PSJlZmZlY3QxX2ZvcmVncm91bmRCbHVyXzIwMDJfMTcyMzUiLz4KPC9maWx0ZXI+CjxmaWx0ZXIgaWQ9ImZpbHRlcjEzX2ZfMjAwMl8xNzIzNSIgeD0iLTcuMjk0MTQiIHk9IjM0LjA4MiIgd2lkdGg9IjYxLjM4MzciIGhlaWdodD0iMjcuNjE3OCIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgo8ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSIvPgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI0LjU5NTU2IiByZXN1bHQ9ImVmZmVjdDFfZm9yZWdyb3VuZEJsdXJfMjAwMl8xNzIzNSIvPgo8L2ZpbHRlcj4KPC9kZWZzPgo8L3N2Zz4K&labelColor=2b2b2b" alt="oxlint">
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white" alt="Vercel">
+</p>
+
+---
+
+## What's inside
+
+- **Portfolio**: AI video (Vimeo), static creatives, AI images, posters and stickers, in a
+  masonry grid with category filters and sort order.
+- **Projects**: side projects with stack logos and links.
+- **Blog**: posts list with search and sort (hidden from the nav for now).
+- **Home**: bio, tools and a handful of pigs. 🐷
+
+Responsive from phone to wide desktop, with a phone menu built from the Figma mobile designs.
+
+## Stack
+
+| Layer   | Choice                                                               |
+| ------- | -------------------------------------------------------------------- |
+| Web     | Next.js 16 App Router, React 19 Server Components, `cacheComponents` |
+| Styling | Tailwind CSS v4, Geist + Stretch Pro                                 |
+| Content | Sanity Studio v6, GROQ queries typed with Sanity TypeGen             |
+| Images  | Sanity CDN through a custom `next/image` loader                      |
+| Video   | Vimeo embeds, loaded on click, `dnt=1`                               |
+| Tooling | Bun workspaces, oxlint, oxfmt                                        |
+| Hosting | Vercel                                                               |
+
+## Structure
+
+```
+next/     @nneeeooo/web     — the site
+sanity/   @nneeeooo/studio  — Sanity Studio (project 5zmqw6cj, dataset production)
+docs/     README assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+bun install
+bun run dev          # site on :3000 and studio on :3333
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `next/.env.example` to `next/.env.local` and fill it in.
 
-## Learn More
+## Commands
 
-To learn more about Next.js, take a look at the following resources:
+| Command              | What it does                                        |
+| -------------------- | --------------------------------------------------- |
+| `bun run dev`        | Site and studio together                            |
+| `bun run dev:web`    | Site only                                           |
+| `bun run dev:studio` | Studio only                                         |
+| `bun run build`      | Build both                                          |
+| `bun run lint`       | oxlint                                              |
+| `bun run format`     | oxfmt                                               |
+| `bun run typegen`    | Regenerate Sanity types after schema or query edits |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How content updates
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Pages are static. Publishing in Sanity calls a webhook on `/api/revalidate` (checked with
+`SANITY_REVALIDATE_SECRET`), which revalidates the cached queries, so the site updates without a
+redeploy.
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+On Vercel, set the project **Root Directory** to `next` (its `vercel.json` sets up Bun, the region
+and headers), add the env vars, and point the Sanity webhook at
+`https://<domain>/api/revalidate`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+Code © Andrii Lytvyn. Portfolio works and images belong to their respective owners; see the
+site's Copyright Notice.
