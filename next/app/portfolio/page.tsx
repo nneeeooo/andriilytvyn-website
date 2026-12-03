@@ -1,5 +1,6 @@
-import { PortfolioGrid } from "@/components/portfolio";
+import { categories, PortfolioGrid } from "@/components/portfolio";
 
+/** /portfolio shows the first category. */
 export default function PortfolioPage() {
-  return <PortfolioGrid category="ai-video" />;
+  return <PortfolioGrid category={categories[0].slug} />;
 }
