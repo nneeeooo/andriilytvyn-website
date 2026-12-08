@@ -4,6 +4,20 @@
   "installCommand": "bun install",
   "buildCommand": "bun run build",
   "regions": ["fra1"],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "nneeeooo.pp.ua" }],
+      "destination": "https://andriilytvyn.pp.ua/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.andriilytvyn.pp.ua" }],
+      "destination": "https://andriilytvyn.pp.ua/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

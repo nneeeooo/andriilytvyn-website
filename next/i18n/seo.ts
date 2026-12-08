@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { routing } from "./routing";
 
-export const siteUrl = "https://nneeeooo.pp.ua";
+/** Canonical origin (no trailing slash). nneeeooo.pp.ua is for internal projects, not this site. */
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://andriilytvyn.pp.ua";
 
 const ogLocale = { en: "en_US", uk: "uk_UA" } as const;
 
