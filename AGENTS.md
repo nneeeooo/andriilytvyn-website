@@ -18,17 +18,18 @@ Add a dependency to one package: `bun add <pkg> --cwd next` (or `--cwd sanity`).
 
 Installed now:
 
-| Layer                     | Choice                                                                                                    |
-| ------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Runtime / package manager | Bun (`bun add`, `bun run`; never npm/yarn/pnpm for installs)                                              |
-| Framework                 | Next.js 16 App Router, React 19 (Server Components by default)                                            |
-| Language                  | TypeScript, strict                                                                                        |
-| Styling                   | Tailwind CSS v4                                                                                           |
-| Lint                      | oxlint (`.oxlintrc.json`: typescript, unicorn, oxc, react, jsx-a11y, nextjs, import)                      |
-| Format                    | oxfmt (`.oxfmtrc.json`, defaults)                                                                         |
-| CMS                       | Sanity Studio v6 (`sanity/`): schemas `profile` (singleton), `creo`, `post`, `project`, `tool`            |
-| CMS in web                | `next-sanity` client + GROQ in `next/sanity/queries.ts`, typed by Sanity TypeGen (`next/sanity/types.ts`) |
-| Images                    | Sanity CDN via global `next/image` loader `next/sanity/image-loader.ts`; icons/logos `unoptimized`        |
+| Layer                     | Choice                                                                                                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime / package manager | Bun (`bun add`, `bun run`; never npm/yarn/pnpm for installs)                                                                                                                                             |
+| Framework                 | Next.js 16 App Router, React 19 (Server Components by default)                                                                                                                                           |
+| Language                  | TypeScript, strict                                                                                                                                                                                       |
+| Styling                   | Tailwind CSS v4                                                                                                                                                                                          |
+| Lint                      | oxlint (`.oxlintrc.json`: typescript, unicorn, oxc, react, jsx-a11y, nextjs, import)                                                                                                                     |
+| Format                    | oxfmt (`.oxfmtrc.json`, defaults)                                                                                                                                                                        |
+| CMS                       | Sanity Studio v6 (`sanity/`): schemas `profile` (singleton), `creo`, `post`, `project`, `tool`                                                                                                           |
+| CMS in web                | `next-sanity` client + GROQ in `next/sanity/queries.ts`, typed by Sanity TypeGen (`next/sanity/types.ts`)                                                                                                |
+| i18n                      | `next-intl`: `en` at `/`, `uk` at `/uk` (`next/i18n/`, `next/proxy.ts`). UI text in `next/messages/*.json`, overridable in Studio (`uiStrings` doc). Content: `*_uk` fields in Sanity, `$locale` in GROQ |
+| Images                    | Sanity CDN via global `next/image` loader `next/sanity/image-loader.ts`; icons/logos `unoptimized`                                                                                                       |
 
 All content (profile, tool logos, creos, posts, projects) comes from Sanity. `next/public` holds only UI assets
 (icons, logo, background, pig). Portfolio category list lives in code (`components/portfolio.tsx`) and must match the
