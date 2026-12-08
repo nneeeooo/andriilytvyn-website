@@ -229,6 +229,7 @@ export type Profile = {
   name_uk?: string;
   bio_uk?: Array<string>;
   linkedin?: string;
+  resumeLink?: string;
   resume?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
@@ -408,7 +409,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../next/sanity/queries.ts
 // Variable: profileQuery
-// Query: *[_type == "profile" && _id == "profile"][0]{  "name": select($locale == "uk" && defined(name_uk) => name_uk, name),  "bio": select($locale == "uk" && count(bio_uk) > 0 => bio_uk, bio),  linkedin,  "resumeUrl": resume.asset->url,  toolGroups[]{    _key,    "title": select($locale == "uk" && defined(title_uk) => title_uk, title),    tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile }  }}
+// Query: *[_type == "profile" && _id == "profile"][0]{  "name": select($locale == "uk" && defined(name_uk) => name_uk, name),  "bio": select($locale == "uk" && count(bio_uk) > 0 => bio_uk, bio),  linkedin,  "resumeUrl": coalesce(resumeLink, resume.asset->url),  toolGroups[]{    _key,    "title": select($locale == "uk" && defined(title_uk) => title_uk, title),    tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile }  }}
 export type ProfileQueryResult = {
   name: string | null;
   bio: Array<string> | null;
@@ -490,7 +491,7 @@ export type UiStringsQueryResult = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == "profile" && _id == "profile"][0]{\n  "name": select($locale == "uk" && defined(name_uk) => name_uk, name),\n  "bio": select($locale == "uk" && count(bio_uk) > 0 => bio_uk, bio),\n  linkedin,\n  "resumeUrl": resume.asset->url,\n  toolGroups[]{\n    _key,\n    "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n    tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile }\n  }\n}': ProfileQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{\n  "name": select($locale == "uk" && defined(name_uk) => name_uk, name),\n  "bio": select($locale == "uk" && count(bio_uk) > 0 => bio_uk, bio),\n  linkedin,\n  "resumeUrl": coalesce(resumeLink, resume.asset->url),\n  toolGroups[]{\n    _key,\n    "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n    tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile }\n  }\n}': ProfileQueryResult;
     '*[_type == "creo" && category == $category] | order(publishedAt desc){\n  _id,\n  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n  publishedAt,\n  vimeo,\n  "image": image.asset->url,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height\n}': CreosQueryResult;
     '*[_type == "post"] | order(publishedAt desc){\n  _id,\n  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n  "slug": slug.current,\n  publishedAt,\n  "cover": cover.asset->url\n}': PostsQueryResult;
     '*[_type == "project"] | order(publishedAt desc){\n  _id,\n  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n  "slug": slug.current,\n  publishedAt,\n  "description": select($locale == "uk" && count(description_uk) > 0 => description_uk, description),\n  "cover": cover.asset->url,\n  tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile },\n  link\n}': ProjectsQueryResult;

@@ -4,7 +4,7 @@ export const profileQuery = defineQuery(`*[_type == "profile" && _id == "profile
   "name": select($locale == "uk" && defined(name_uk) => name_uk, name),
   "bio": select($locale == "uk" && count(bio_uk) > 0 => bio_uk, bio),
   linkedin,
-  "resumeUrl": resume.asset->url,
+  "resumeUrl": coalesce(resumeLink, resume.asset->url),
   toolGroups[]{
     _key,
     "title": select($locale == "uk" && defined(title_uk) => title_uk, title),

@@ -31,6 +31,13 @@ export const profile = defineType({
     }),
     defineField({ name: "linkedin", title: "LinkedIn URL", type: "url" }),
     defineField({
+      name: "resumeLink",
+      title: "Resume link",
+      type: "url",
+      description:
+        "External resume URL (e.g. Google Drive). Used instead of the PDF below when set.",
+    }),
+    defineField({
       name: "resume",
       title: "Resume (PDF)",
       type: "file",
