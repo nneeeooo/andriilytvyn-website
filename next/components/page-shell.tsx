@@ -5,6 +5,7 @@ import { NoImageDrag } from "./no-image-drag";
 import { ScrollReset } from "./scroll-reset";
 import { Pig, pigs } from "./pig";
 import { PigBubble } from "./pig-bubble";
+import { getLocale } from "next-intl/server";
 import { sanityFetch } from "@/sanity/fetch";
 import { profileQuery } from "@/sanity/queries";
 
@@ -54,6 +55,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 
 /** Pig speech bubble linking to the resume from the profile (cached query). */
 async function PigContact() {
-  const profile = await sanityFetch(profileQuery);
+  const locale = await getLocale();
+  const profile = await sanityFetch(profileQuery, { locale });
   return <PigBubble resume={profile?.resumeUrl ?? "/resume"} />;
 }

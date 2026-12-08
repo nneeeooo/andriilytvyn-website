@@ -1,19 +1,26 @@
 import type { MetadataRoute } from "next";
 import { categories } from "@/components/categories";
+import { localizedUrl } from "@/i18n/seo";
+import { routing } from "@/i18n/routing";
 
-const base = "https://nneeeooo.pp.ua";
+// /blog and /resume are noindex for now, so they stay out of the sitemap.
+const paths = [
+  "/",
+  "/projects",
+  "/privacy",
+  "/copyright",
+  // /portfolio is the first category (its canonical), so list the others only
+  ...categories.slice(1).map((c) => `/portfolio/${c.slug}`),
+  "/portfolio",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    "",
-    "/blog",
-    "/projects",
-    "/resume",
-    "/privacy",
-    "/copyright",
-    // /portfolio is the first category, so list the others only
-    ...categories.slice(1).map((c) => `/portfolio/${c.slug}`),
-    "/portfolio",
-  ];
-  return paths.map((path) => ({ url: `${base}${path}` }));
+  return paths.flatMap((path) =>
+    routing.locales.map((locale) => ({
+      url: localizedUrl(locale, path),
+      alternates: {
+        languages: Object.fromEntries(routing.locales.map((l) => [l, localizedUrl(l, path)])),
+      },
+    })),
+  );
 }

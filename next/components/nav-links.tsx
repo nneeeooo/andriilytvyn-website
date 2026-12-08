@@ -1,24 +1,22 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { RemImage } from "./rem-image";
 
 const nav = [
   {
     id: "portfolio",
-    label: "Portfolio",
     icon: "/icons/portfolio.svg",
     activeIcon: "/icons/portfolio-active.svg",
   },
   {
     id: "projects",
-    label: "Projects",
     icon: "/icons/projects.svg",
     activeIcon: "/icons/projects-active.svg",
   },
   // Blog hidden for now; put this back to show it in the header and phone menu:
-  // { id: "blog", label: "Blog", icon: "/icons/blog.svg", activeIcon: "/icons/blog-active.svg" },
+  // { id: "blog", icon: "/icons/blog.svg", activeIcon: "/icons/blog-active.svg" },
 ];
 
 type Props = { active?: string; vertical?: boolean };
@@ -31,6 +29,7 @@ export function ActiveNavLinks({ vertical }: Omit<Props, "active">) {
 
 /** Header nav; `vertical` = the phone menu list. */
 export function NavLinks({ active, vertical = false }: Props) {
+  const t = useTranslations("nav");
   // Vertical (phone menu): the menu has no padding of its own; each link carries it (24px sides, 10px
   // top + bottom = the 20px row spacing), so the tap target reaches the menu edge and the next row.
   return (
@@ -65,7 +64,7 @@ export function NavLinks({ active, vertical = false }: Props) {
                   : undefined
               }
             >
-              {item.label}
+              {t(item.id)}
             </span>
           </Link>
         );

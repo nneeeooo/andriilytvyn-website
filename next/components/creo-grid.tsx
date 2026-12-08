@@ -1,6 +1,7 @@
 "use client";
 
 import Image, { getImageProps } from "next/image";
+import { useTranslations } from "next-intl";
 import { preload } from "react-dom";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePortfolioSort } from "./portfolio-sort";
@@ -28,11 +29,15 @@ export function CreoGrid({
   creos,
   columns: maxColumns,
   phoneColumns,
+  label,
 }: {
   creos: CreosQueryResult;
   columns: number;
   phoneColumns?: number;
+  /** Category name: alt text for creos without a title ("Posters 3"). */
+  label: string;
 }) {
+  const list = useTranslations("list");
   const columns = useColumns(maxColumns, phoneColumns);
   const { oldestFirst, reset } = usePortfolioSort();
   // New category (this grid is keyed by it): start newest first.
@@ -58,6 +63,7 @@ export function CreoGrid({
                         creo={creo}
                         priority={sorted.indexOf(creo) < columns}
                         columns={columns}
+                        alt={creo.title || `${label} ${creos.indexOf(creo) + 1}`}
                       />
                     </li>
                   ))}
@@ -67,7 +73,7 @@ export function CreoGrid({
           <ScrollCorners edge="bottom" radius="0.75rem" />
         </div>
       ) : (
-        <p className="pt-3.5 text-2xl leading-6 text-white/50">Coming soon.</p>
+        <p className="pt-3.5 text-2xl leading-6 text-white/50">{list("comingSoon")}</p>
       )}
     </>
   );
@@ -78,11 +84,14 @@ function CreoMedia({
   creo,
   priority,
   columns,
+  alt,
 }: {
   creo: CreosQueryResult[number];
   priority: boolean;
   columns: number;
+  alt: string;
 }) {
+  const t = useTranslations("creo");
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const src = vimeoSrc(creo.vimeo);
@@ -106,7 +115,7 @@ function CreoMedia({
   const image = (
     <Image
       src={creo.image ?? ""}
-      alt={creo.title ?? ""}
+      alt={alt}
       width={width}
       height={height}
       sizes={`${66 / columns}rem`}
@@ -118,7 +127,7 @@ function CreoMedia({
     <>
       <button
         type="button"
-        aria-label={`${src ? "Play" : "View"} ${creo.title ?? (src ? "video" : "image")}`}
+        aria-label={t(src ? "play" : "view", { title: creo.title ?? t(src ? "video" : "image") })}
         onClick={() => setOpen(true)}
         onPointerEnter={preloadFull}
         onFocus={preloadFull}
@@ -131,7 +140,7 @@ function CreoMedia({
         // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
         <dialog
           ref={dialog}
-          aria-label={creo.title ?? (src ? "Video" : "Image")}
+          aria-label={creo.title ?? t(src ? "videoTitle" : "imageTitle")}
           onClose={() => setOpen(false)}
           onClick={(e) => (!src || e.target === dialog.current) && dialog.current?.close()}
           className="m-auto overflow-visible bg-transparent p-0 backdrop:bg-black/70 backdrop:backdrop-blur-md"
@@ -139,7 +148,7 @@ function CreoMedia({
           {src ? (
             <iframe
               src={`${src}&autoplay=1`}
-              title={creo.title ?? "Video"}
+              title={creo.title ?? t("videoTitle")}
               allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
               referrerPolicy="strict-origin-when-cross-origin"
               style={{ aspectRatio: ratio, width: fit }}
@@ -148,7 +157,7 @@ function CreoMedia({
           ) : (
             <Image
               src={creo.image ?? ""}
-              alt={creo.title ?? ""}
+              alt={alt}
               width={width}
               height={height}
               sizes="90vw"

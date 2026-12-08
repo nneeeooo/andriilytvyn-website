@@ -1,3 +1,4 @@
+import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { categories, type CategorySlug } from "./categories";
 import { ActiveCategoryNav, CategoryNav } from "./category-nav";
@@ -48,11 +49,14 @@ export function PortfolioFrame({ children }: { children: React.ReactNode }) {
 /** The page part: one category's creos. */
 export async function PortfolioGrid({ category }: { category: CategorySlug }) {
   const current = categories.find((c) => c.slug === category) ?? categories[0];
-  const creos = await sanityFetch(creosQuery, { category: current.slug });
+  const locale = await getLocale();
+  const label = (await getTranslations("categories"))(current.slug);
+  const creos = await sanityFetch(creosQuery, { category: current.slug, locale });
   return (
     <CreoGrid
       key={current.slug}
       creos={creos}
+      label={label}
       columns={current.columns}
       phoneColumns={"phoneColumns" in current ? current.phoneColumns : undefined}
     />

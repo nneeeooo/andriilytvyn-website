@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "title": "Andrii Lytvyn | Marketing Motion Designer",
+    "siteName": "Andrii Lytvyn",
+    "jobTitle": "Marketing Motion Designer",
+    "description": "Portfolio, projects and videos by Andrii Lytvyn: AI video, posters, static creatives and motion design for ads. Open to freelance and remote work.",
+    "pages": {
+      "portfolio": "Portfolio of Andrii Lytvyn — {category}. Performance ad creatives, AI video and motion design for apps and brands. Browse the work by category.",
+      "projects": "Side projects by Andrii Lytvyn: client websites, a Word add-in, a Windows image converter and desktop widgets, built with Next.js, Rust, C# and Sanity.",
+      "blog": "Blog by Andrii Lytvyn about AI video, prompting and motion design for performance ads, with guides for designers.",
+      "resume": "Resume of Andrii Lytvyn, marketing motion designer: experience in performance video ads, AI video pipelines and localization, skills and tools.",
+      "privacy": "Privacy policy of nneeeooo.pp.ua: no tracking or cookies, which third-party services load (Vimeo, Sanity), and your rights under the GDPR.",
+      "copyright": "Copyright notice for nneeeooo.pp.ua: who owns the content, how third-party material is handled and how to request its removal."
+    }
+  },
+  "nav": {
+    "portfolio": "Portfolio",
+    "projects": "Projects",
+    "blog": "Blog",
+    "home": "Home",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "siteName": "Andrii Lytvyn",
+    "initials": "AL"
+  },
+  "categories": {
+    "posters": "Posters",
+    "ai-video": "AI video",
+    "static-creo": "Static creo",
+    "ai-images": "AI images",
+    "stickers": "Stickers"
+  },
+  "home": {
+    "resume": "Resume"
+  },
+  "footer": {
+    "copyright": "Copyright © 2026 Andrii Lytvyn",
+    "copyrightNotice": "Copyright notice",
+    "privacy": "Privacy Policy"
+  },
+  "list": {
+    "search": "Search",
+    "closeSearch": "Close search",
+    "searchPlaceholder": "Search...",
+    "sortedNewest": "Sorted newest first",
+    "sortedOldest": "Sorted oldest first",
+    "nothingFound": "Nothing found.",
+    "comingSoon": "Coming soon."
+  },
+  "creo": {
+    "play": "Play {title}",
+    "view": "View {title}",
+    "video": "video",
+    "image": "image",
+    "videoTitle": "Video",
+    "imageTitle": "Image"
+  },
+  "project": {
+    "Website": "Website",
+    "GitHub": "GitHub"
+  },
+  "pig": {
+    "phrases": [
+      "Got a project? Say hi 👋",
+      "Hiring? Email me 📬",
+      "Next video? Let's talk 🎬",
+      "Drop me a line 🐽",
+      "Open to remote work 🌍",
+      "Need motion design? Hi! 🙋",
+      "Static or motion? Both 🎨",
+      "Let's ship creatives 🚀",
+      "Got a brief? Send it over 📝",
+      "Your idea + my motion = 🔥",
+      "Open for freelance 💼",
+      "Let's brainstorm 🧠",
+      "Ready when you are 🎯",
+      "Looking for a designer? Found one 🔍",
+      "Let's talk about your next launch 💬",
+      "Need fresh creatives? Let's chat 🌱",
+      "Want ads people actually watch? 👀",
+      "Need ads that convert? Oink me 🐷",
+      "Let's make something together ✨"
+    ]
+  },
+  "resumePage": {
+    "title": "Resume"
+  },
+  "copyright": {
+    "title": "Copyright Notice",
+    "s1Title": "1. Ownership",
+    "s1": "Unless stated otherwise, the content of this website is © 2026 Andrii Lytvyn. All rights reserved.",
+    "s2Title": "2. Third-party content",
+    "s2": "Some works shown here may include images or other material owned by third parties. No ownership of, or copyright in, such material is claimed, and its inclusion does not imply endorsement by or affiliation with its owners.",
+    "s3Title": "3. Removal requests",
+    "s3": "If you hold rights in material shown on this website and wish it removed, please email <mail>{email}</mail> identifying the material and your rights in it. Valid requests will be handled promptly."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "effective": "Effective date: November 30, 2026",
+    "s1Title": "1. Data controller",
+    "s1": "This website is operated by Andrii Lytvyn (“I”, “me”), who is responsible for any personal data processed through it. Contact: <mail>{email}</mail>.",
+    "s2Title": "2. Data collected",
+    "s2": "The website does not require registration, contains no contact forms and does not use analytics or advertising cookies. I do not collect, sell or share personal data.",
+    "s3Title": "3. Third-party services",
+    "s3": "Videos are embedded from Vimeo and load only when you choose to play them, with Vimeo's “do not track” setting enabled. Vimeo's processing is governed by its <vimeo>privacy policy</vimeo>. Images are delivered by Sanity's content delivery network. The hosting provider may process IP addresses in server logs for security and operational purposes.",
+    "s4Title": "4. Your rights",
+    "s4": "Subject to applicable law, including the GDPR, you may request access to, correction of or deletion of personal data concerning you, and you may lodge a complaint with a supervisory authority. Requests may be sent to the email address above.",
+    "s5Title": "5. Changes",
+    "s5": "This policy may be updated from time to time. The current version is always published on this page with its effective date."
+  }
+}

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { hoverGrow } from "./hover";
 import { MaskIcon } from "./mask-icon";
 
@@ -32,10 +33,11 @@ export function SortButton({
   oldestFirst: boolean;
   onToggle: () => void;
 }) {
+  const t = useTranslations("list");
   return (
     <RoundButton
       icon="/icons/sort.svg"
-      label={oldestFirst ? "Sorted oldest first" : "Sorted newest first"}
+      label={oldestFirst ? t("sortedOldest") : t("sortedNewest")}
       active={oldestFirst}
       flip={oldestFirst}
       // New order starts at the top: scroll the page area (PageShell) back up.

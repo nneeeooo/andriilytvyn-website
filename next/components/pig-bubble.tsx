@@ -1,30 +1,8 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-
-// Each must fit one line on a 360px phone (≤ 328px).
-const phrases = [
-  "Got a project? Say hi 👋",
-  "Hiring? Email me 📬",
-  "Next video? Let's talk 🎬",
-  "Drop me a line 🐽",
-  "Open to remote work 🌍",
-  "Need motion design? Hi! 🙋",
-  "Static or motion? Both 🎨",
-  "Let's ship creatives 🚀",
-  "Got a brief? Send it over 📝",
-  "Your idea + my motion = 🔥",
-  "Open for freelance 💼",
-  "Let's brainstorm 🧠",
-  "Ready when you are 🎯",
-  "Looking for a designer? Found one 🔍",
-  "Let's talk about your next launch 💬",
-  "Need fresh creatives? Let's chat 🌱",
-  "Want ads people actually watch? 👀",
-  "Need ads that convert? Oink me 🐷",
-  "Let's make something together ✨",
-];
+import { usePathname } from "@/i18n/navigation";
 
 /**
  * Phone: the bottom pig's speech bubble, a link to the resume, with a random phrase (new one on each page).
@@ -32,13 +10,15 @@ const phrases = [
  */
 export function PigBubble({ resume }: { resume: string }) {
   const pathname = usePathname();
+  // Each phrase must fit one line on a 360px phone (≤ 328px).
+  const phrases = useTranslations("pig").raw("phrases") as string[];
   const [phrase, setPhrase] = useState(phrases[0]);
 
   useEffect(() => {
     // Random only after mount: the server must render a fixed phrase for hydration to match.
     // oxlint-disable-next-line react/set-state-in-effect
     setPhrase(phrases[Math.floor(Math.random() * phrases.length)]);
-  }, [pathname]);
+  }, [pathname, phrases]);
 
   return (
     <a

@@ -1,17 +1,12 @@
 import { hoverLift } from "./hover";
 import Image from "next/image";
+import { useFormatter } from "next-intl";
 import type { PostsQueryResult } from "@/sanity/types";
-
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});
 
 type Post = PostsQueryResult[number];
 
 export function PostCard({ post }: { post: Post }) {
+  const format = useFormatter();
   return (
     <article
       className={`flex flex-col overflow-hidden rounded-3xl sm:gap-7 sm:rounded-2xl bg-[#192a58] ${hoverLift}`}
@@ -19,7 +14,7 @@ export function PostCard({ post }: { post: Post }) {
       {post.cover && (
         <Image
           src={post.cover}
-          alt=""
+          alt={post.title ?? ""}
           width={1200}
           height={900}
           sizes="29rem"
@@ -35,7 +30,12 @@ export function PostCard({ post }: { post: Post }) {
             dateTime={post.publishedAt}
             className="select-text text-2xl leading-[1.875rem] font-medium text-white/50 md:leading-6"
           >
-            {dateFormat.format(new Date(post.publishedAt))}
+            {format.dateTime(new Date(post.publishedAt), {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+              timeZone: "UTC",
+            })}
           </time>
         )}
       </div>

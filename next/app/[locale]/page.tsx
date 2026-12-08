@@ -1,15 +1,18 @@
-import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ButtonLink } from "@/components/button-link";
 import { MaskIcon } from "@/components/mask-icon";
+import type { Metadata } from "next";
 import { Pig, pigs } from "@/components/pig";
 import { ToolsPanel } from "@/components/tools-panel";
+import { Link } from "@/i18n/navigation";
+import { localizedUrl, pageMetadata, siteUrl } from "@/i18n/seo";
 import { sanityFetch } from "@/sanity/fetch";
 import { profileQuery } from "@/sanity/queries";
 
 /** Phone only: section links as pig cards. */
 const sections = [
-  { href: "/portfolio", label: "Portfolio", icon: "/icons/portfolio.svg", pig: pigs.beret },
-  { href: "/projects", label: "Projects", icon: "/icons/projects.svg", pig: pigs.laptop },
+  { href: "/portfolio", id: "portfolio", icon: "/icons/portfolio.svg", pig: pigs.beret },
+  { href: "/projects", id: "projects", icon: "/icons/projects.svg", pig: pigs.laptop },
   // Blog hidden for now (also in nav-links.tsx); put back and use grid-cols-3 below:
   // { href: "/blog", label: "Blog", icon: "/icons/blog.svg", pig: pigs.glasses },
 ];
@@ -25,12 +28,55 @@ const cluster = [
   { pig: pigs.beret, left: 60.3, top: 57.1, width: 38.2 },
 ];
 
-export default async function Home() {
-  const profile = await sanityFetch(profileQuery);
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return pageMetadata({
+    locale,
+    path: "/",
+    absoluteTitle: t("title"),
+    description: t("description"),
+    siteName: t("siteName"),
+  });
+}
+
+export default async function Home({ params }: PageProps<"/[locale]">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations();
+  const profile = await sanityFetch(profileQuery, { locale });
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: localizedUrl(locale, "/"),
+        name: t("meta.siteName"),
+        inLanguage: locale,
+      },
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        name: t("meta.siteName"),
+        jobTitle: t("meta.jobTitle"),
+        url: siteUrl,
+        sameAs: [profile?.linkedin, "https://github.com/nneeeooo"].filter(Boolean),
+        knowsLanguage: ["en", "uk"],
+      },
+    ],
+  };
 
   return (
     <div className="flex flex-col md:flex-row md:items-start md:justify-between md:gap-10 md:pt-[1.875rem]">
       <div className="flex flex-col gap-9 md:w-[39.5rem] md:shrink-0 md:gap-16">
+        <script
+          type="application/ld+json"
+          // `<` escaped so the JSON can never close the script tag.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }}
+        />
+        <h1 className="sr-only">{profile?.name ?? t("meta.title")}</h1>
         <div className="flex flex-col gap-6 md:gap-9">
           <div className="flex flex-col gap-7.5 select-text text-2xl leading-[1.875rem] font-medium text-[#f8f8f8] md:gap-7 md:leading-7">
             {profile?.bio?.map((paragraph) => (
@@ -56,7 +102,7 @@ export default async function Home() {
               iconSize={30}
               variant="light"
             >
-              Resume
+              {t("home.resume")}
             </ButtonLink>
           </div>
 
@@ -70,7 +116,7 @@ export default async function Home() {
                 <Pig pig={s.pig} sizes="80px" colored className="relative h-29.25" />
                 <span className="flex items-center gap-3">
                   <MaskIcon src={s.icon} size={21} />
-                  {s.label}
+                  {t(`nav.${s.id}`)}
                 </span>
               </Link>
             ))}

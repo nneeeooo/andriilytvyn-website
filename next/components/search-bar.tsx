@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -18,6 +19,7 @@ export function SearchBar({
   onChange: (value: string) => void;
   focusWhenOpened?: boolean;
 }) {
+  const t = useTranslations("list");
   const ref = useRef<HTMLInputElement>(null);
   const [animate, setAnimate] = useState(false);
   const [prevOpen, setPrevOpen] = useState(open);
@@ -41,8 +43,8 @@ export function SearchBar({
     <input
       ref={ref}
       type="search"
-      aria-label="Search"
-      placeholder="Search..."
+      aria-label={t("search")}
+      placeholder={t("searchPlaceholder")}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       // Phone and narrower windows: always shown (pill, 36px). Wide: collapses when closed.

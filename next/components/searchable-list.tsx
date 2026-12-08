@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Suspense, useEffect, useState } from "react";
 import { RoundButton, SideActions, SortButton } from "./round-button";
 import { pageBackground, ScrollCorners } from "./scroll-corners";
@@ -39,6 +40,7 @@ function ListView<T>({
   query,
   setQuery,
 }: Props<T> & { query: string; setQuery?: (value: string) => void }) {
+  const t = useTranslations("list");
   const [searchOpen, setSearchOpen] = useState(query !== "");
   const [openedByClick, setOpenedByClick] = useState(false);
   const [oldestFirst, setOldestFirst] = useState(false);
@@ -81,7 +83,7 @@ function ListView<T>({
           <RoundButton
             className="max-[900px]:hidden"
             icon={searchOpen ? "/icons/close.svg" : "/icons/search.svg"}
-            label={searchOpen ? "Close search" : "Search"}
+            label={searchOpen ? t("closeSearch") : t("search")}
             active={searchOpen}
             onClick={toggleSearch}
           />
@@ -100,7 +102,7 @@ function ListView<T>({
       {visible.length > 0 ? (
         children(visible)
       ) : (
-        <p className="pt-3.5 text-2xl leading-6 text-white/50">Nothing found.</p>
+        <p className="pt-3.5 text-2xl leading-6 text-white/50">{t("nothingFound")}</p>
       )}
       <ScrollCorners edge="bottom" radius="1rem" />
     </div>

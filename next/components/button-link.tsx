@@ -1,5 +1,5 @@
 import { hoverLift } from "./hover";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { RemImage } from "./rem-image";
 
 // Phone (Figma, px): dark/light 36 high, padding 9/14, gap 8, 14/18 text; card padding 8/12, gap 6, 16/20 text.

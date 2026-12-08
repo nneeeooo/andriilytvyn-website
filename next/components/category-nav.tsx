@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { categories } from "./categories";
 import { hoverLift } from "./hover";
 import { MaskIcon } from "./mask-icon";
@@ -29,6 +29,7 @@ export function ActiveCategoryNav({ variant }: { variant: Variant }) {
 
 export function CategoryNav({ variant, active }: { variant: Variant; active?: string }) {
   const { link, icon } = variants[variant];
+  const t = useTranslations("categories");
   return categories.map((c) => {
     const isActive = c.slug === active;
     return (
@@ -39,7 +40,7 @@ export function CategoryNav({ variant, active }: { variant: Variant; active?: st
         className={`flex items-center font-semibold ${link} ${hoverLift} ${isActive ? "bg-white text-[#192a58]" : "bg-[#192a58] text-white"}`}
       >
         <MaskIcon src={c.icon} size={icon} />
-        {c.label}
+        {t(c.slug)}
       </Link>
     );
   });

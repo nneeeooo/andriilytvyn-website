@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { ProjectsQueryResult } from "@/sanity/types";
 import { ButtonLink } from "./button-link";
 import { ToolList } from "./tool-list";
@@ -8,6 +9,7 @@ const linkIcons = { Website: "/icons/website.svg", GitHub: "/icons/github.svg" }
 type Project = ProjectsQueryResult[number];
 
 export function ProjectCard({ project }: { project: Project }) {
+  const t = useTranslations("project");
   return (
     <article className="flex flex-col gap-1.5 overflow-hidden rounded-3xl bg-[#192a58] sm:flex-row sm:items-stretch sm:gap-7 md:rounded-2xl">
       {/* Box sets the size (phone 358:201; 640–768px stretches to the text column; from md 480x360),
@@ -16,7 +18,7 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.cover && (
           <Image
             src={project.cover}
-            alt=""
+            alt={project.title ?? ""}
             fill
             sizes="(width < 40rem) 100vw, (width < 48rem) 40vw, 30rem"
             className="object-cover"
@@ -41,7 +43,7 @@ export function ProjectCard({ project }: { project: Project }) {
             variant="card"
             className="max-sm:w-full max-sm:justify-center"
           >
-            {project.link.label}
+            {t(project.link.label)}
           </ButtonLink>
         )}
       </div>

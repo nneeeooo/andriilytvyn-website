@@ -15,6 +15,21 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type UiStrings = {
+  _id: string;
+  _type: "uiStrings";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  strings?: Array<{
+    key?: string;
+    en?: string;
+    uk?: string;
+    _type: "uiString";
+    _key: string;
+  }>;
+};
+
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
@@ -29,6 +44,7 @@ export type Tool = {
   _updatedAt: string;
   _rev: string;
   name?: string;
+  name_uk?: string;
   logo?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -74,6 +90,8 @@ export type Project = {
   slug?: Slug;
   publishedAt?: string;
   description?: Array<string>;
+  title_uk?: string;
+  description_uk?: Array<string>;
   cover?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -107,6 +125,7 @@ export type Post = {
   title?: string;
   slug?: Slug;
   publishedAt?: string;
+  title_uk?: string;
   cover?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -114,6 +133,34 @@ export type Post = {
     crop?: SanityImageCrop;
     _type: "image";
   };
+  body_uk?: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+        _key: string;
+      }
+  >;
   body?: Array<
     | {
         children?: Array<{
@@ -151,6 +198,7 @@ export type Creo = {
   _updatedAt: string;
   _rev: string;
   title?: string;
+  title_uk?: string;
   category?: "ai-video" | "static-creo" | "ai-images" | "posters" | "stickers";
   image?: {
     asset?: SanityImageAssetReference;
@@ -178,6 +226,8 @@ export type Profile = {
   _rev: string;
   name?: string;
   bio?: Array<string>;
+  name_uk?: string;
+  bio_uk?: Array<string>;
   linkedin?: string;
   resume?: {
     asset?: SanityFileAssetReference;
@@ -186,6 +236,7 @@ export type Profile = {
   };
   toolGroups?: Array<{
     title?: string;
+    title_uk?: string;
     tools?: Array<
       {
         _key: string;
@@ -332,6 +383,7 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | UiStrings
   | SanityImageAssetReference
   | Tool
   | SanityImageCrop
@@ -356,7 +408,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../next/sanity/queries.ts
 // Variable: profileQuery
-// Query: *[_type == "profile" && _id == "profile"][0]{  name,  bio,  linkedin,  "resumeUrl": resume.asset->url,  toolGroups[]{    _key,    title,    tools[]->{ _id, name, "logo": logo.asset->url, width, height, tile }  }}
+// Query: *[_type == "profile" && _id == "profile"][0]{  "name": select($locale == "uk" && defined(name_uk) => name_uk, name),  "bio": select($locale == "uk" && count(bio_uk) > 0 => bio_uk, bio),  linkedin,  "resumeUrl": resume.asset->url,  toolGroups[]{    _key,    "title": select($locale == "uk" && defined(title_uk) => title_uk, title),    tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile }  }}
 export type ProfileQueryResult = {
   name: string | null;
   bio: Array<string> | null;
@@ -378,7 +430,7 @@ export type ProfileQueryResult = {
 
 // Source: ../next/sanity/queries.ts
 // Variable: creosQuery
-// Query: *[_type == "creo" && category == $category] | order(publishedAt desc){  _id,  title,  publishedAt,  vimeo,  "image": image.asset->url,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height}
+// Query: *[_type == "creo" && category == $category] | order(publishedAt desc){  _id,  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),  publishedAt,  vimeo,  "image": image.asset->url,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height}
 export type CreosQueryResult = Array<{
   _id: string;
   title: string | null;
@@ -391,7 +443,7 @@ export type CreosQueryResult = Array<{
 
 // Source: ../next/sanity/queries.ts
 // Variable: postsQuery
-// Query: *[_type == "post"] | order(publishedAt desc){  _id,  title,  "slug": slug.current,  publishedAt,  "cover": cover.asset->url}
+// Query: *[_type == "post"] | order(publishedAt desc){  _id,  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),  "slug": slug.current,  publishedAt,  "cover": cover.asset->url}
 export type PostsQueryResult = Array<{
   _id: string;
   title: string | null;
@@ -402,7 +454,7 @@ export type PostsQueryResult = Array<{
 
 // Source: ../next/sanity/queries.ts
 // Variable: projectsQuery
-// Query: *[_type == "project"] | order(publishedAt desc){  _id,  title,  "slug": slug.current,  publishedAt,  description,  "cover": cover.asset->url,  tools[]->{ _id, name, "logo": logo.asset->url, width, height, tile },  link}
+// Query: *[_type == "project"] | order(publishedAt desc){  _id,  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),  "slug": slug.current,  publishedAt,  "description": select($locale == "uk" && count(description_uk) > 0 => description_uk, description),  "cover": cover.asset->url,  tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile },  link}
 export type ProjectsQueryResult = Array<{
   _id: string;
   title: string | null;
@@ -424,13 +476,31 @@ export type ProjectsQueryResult = Array<{
   } | null;
 }>;
 
+// Source: ../next/sanity/queries.ts
+// Variable: uiStringsQuery
+// Query: *[_type == "uiStrings" && _id == "uiStrings"][0]{ strings[]{ key, en, uk } }
+export type UiStringsQueryResult = {
+  strings: Array<{
+    key: string | null;
+    en: string | null;
+    uk: string | null;
+  }> | null;
+} | null;
+
+// Source: ../next/sanity/queries.ts
+// Variable: ogImageQuery
+// Query: *[_type == "project" && defined(cover.asset)] | order(publishedAt desc)[0].cover.asset->url
+export type OgImageQueryResult = string | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == "profile" && _id == "profile"][0]{\n  name,\n  bio,\n  linkedin,\n  "resumeUrl": resume.asset->url,\n  toolGroups[]{\n    _key,\n    title,\n    tools[]->{ _id, name, "logo": logo.asset->url, width, height, tile }\n  }\n}': ProfileQueryResult;
-    '*[_type == "creo" && category == $category] | order(publishedAt desc){\n  _id,\n  title,\n  publishedAt,\n  vimeo,\n  "image": image.asset->url,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height\n}': CreosQueryResult;
-    '*[_type == "post"] | order(publishedAt desc){\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  "cover": cover.asset->url\n}': PostsQueryResult;
-    '*[_type == "project"] | order(publishedAt desc){\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  description,\n  "cover": cover.asset->url,\n  tools[]->{ _id, name, "logo": logo.asset->url, width, height, tile },\n  link\n}': ProjectsQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{\n  "name": select($locale == "uk" && defined(name_uk) => name_uk, name),\n  "bio": select($locale == "uk" && count(bio_uk) > 0 => bio_uk, bio),\n  linkedin,\n  "resumeUrl": resume.asset->url,\n  toolGroups[]{\n    _key,\n    "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n    tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile }\n  }\n}': ProfileQueryResult;
+    '*[_type == "creo" && category == $category] | order(publishedAt desc){\n  _id,\n  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n  publishedAt,\n  vimeo,\n  "image": image.asset->url,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height\n}': CreosQueryResult;
+    '*[_type == "post"] | order(publishedAt desc){\n  _id,\n  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n  "slug": slug.current,\n  publishedAt,\n  "cover": cover.asset->url\n}': PostsQueryResult;
+    '*[_type == "project"] | order(publishedAt desc){\n  _id,\n  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n  "slug": slug.current,\n  publishedAt,\n  "description": select($locale == "uk" && count(description_uk) > 0 => description_uk, description),\n  "cover": cover.asset->url,\n  tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile },\n  link\n}': ProjectsQueryResult;
+    '*[_type == "uiStrings" && _id == "uiStrings"][0]{ strings[]{ key, en, uk } }': UiStringsQueryResult;
+    '*[_type == "project" && defined(cover.asset)] | order(publishedAt desc)[0].cover.asset->url': OgImageQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
