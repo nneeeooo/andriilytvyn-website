@@ -12,8 +12,22 @@ export const creo = defineType({
   name: "creo",
   title: "Portfolio creo",
   type: "document",
+  fieldsets: [
+    {
+      name: "uk",
+      title: "Українська (Ukrainian)",
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   fields: [
     defineField({ name: "title", type: "string", description: "Internal name and alt text." }),
+    defineField({
+      name: "title_uk",
+      title: "Title (UK)",
+      type: "string",
+      fieldset: "uk",
+      description: "Alt text for Ukrainian pages. Empty = English is shown.",
+    }),
     defineField({
       name: "category",
       type: "string",

@@ -4,6 +4,13 @@ export const project = defineType({
   name: "project",
   title: "Project",
   type: "document",
+  fieldsets: [
+    {
+      name: "uk",
+      title: "Українська (Ukrainian)",
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   fields: [
     defineField({ name: "title", type: "string", validation: (rule) => rule.required() }),
     defineField({
@@ -17,6 +24,15 @@ export const project = defineType({
       name: "description",
       type: "array",
       description: "One item per paragraph.",
+      of: [defineArrayMember({ type: "text", rows: 3 })],
+    }),
+    defineField({ name: "title_uk", title: "Title (UK)", type: "string", fieldset: "uk" }),
+    defineField({
+      name: "description_uk",
+      title: "Description (UK)",
+      type: "array",
+      fieldset: "uk",
+      description: "One item per paragraph. Empty = English is shown.",
       of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
     defineField({

@@ -14,7 +14,7 @@ export default defineConfig({
     types: schemaTypes,
     // Profile is a singleton: no "create new" for it.
     templates: (templates) => [
-      ...templates.filter((t) => t.schemaType !== "profile"),
+      ...templates.filter((t) => !["profile", "uiStrings"].includes(t.schemaType)),
       {
         id: "creo-in-category",
         title: "Portfolio creo",
@@ -26,7 +26,7 @@ export default defineConfig({
   },
   document: {
     actions: (actions, { schemaType }) =>
-      schemaType === "profile"
+      ["profile", "uiStrings"].includes(schemaType)
         ? actions.filter((a) => !["duplicate", "delete", "unpublish"].includes(a.action ?? ""))
         : actions,
   },

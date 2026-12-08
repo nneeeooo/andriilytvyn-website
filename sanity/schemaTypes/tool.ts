@@ -4,8 +4,16 @@ export const tool = defineType({
   name: "tool",
   title: "Tool",
   type: "document",
+  fieldsets: [
+    {
+      name: "uk",
+      title: "Українська (Ukrainian)",
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   fields: [
     defineField({ name: "name", type: "string", validation: (rule) => rule.required() }),
+    defineField({ name: "name_uk", title: "Name (UK)", type: "string", fieldset: "uk" }),
     defineField({
       name: "logo",
       type: "image",

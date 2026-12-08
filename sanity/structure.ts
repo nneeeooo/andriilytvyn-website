@@ -10,6 +10,10 @@ export const structure: StructureResolver = (S) =>
         .title("Profile")
         .id("profile")
         .child(S.document().schemaType("profile").documentId("profile")),
+      S.listItem()
+        .title("UI translations")
+        .id("uiStrings")
+        .child(S.document().schemaType("uiStrings").documentId("uiStrings")),
       S.divider(),
       S.listItem()
         .title("Portfolio creos")
