@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { sanityFetch } from "@/sanity/fetch";
-import { ogImageQuery } from "@/sanity/queries";
 import { routing } from "./routing";
 
 export const siteUrl = "https://nneeeooo.pp.ua";
@@ -20,11 +18,9 @@ export function localizedUrl(locale: string, path: string) {
   return p === "/" ? siteUrl : `${siteUrl}${p}`;
 }
 
-/** Open Graph / Twitter image: newest project cover from Sanity, cropped to 1200x630 by its CDN. */
-export async function getOgImage() {
-  const cover = await sanityFetch(ogImageQuery);
-  return cover ? `${cover}?w=1200&h=630&fit=crop&auto=format` : undefined;
-}
+/** Open Graph / Twitter image: the site cover in Sanity, cropped to 1200x630 by the Sanity CDN. */
+const ogImage =
+  "https://cdn.sanity.io/images/5zmqw6cj/production/5593dd903db3a09c2be5b3e22637d7331ceef868-1600x1200.png?w=1200&h=630&fit=crop&auto=format";
 
 type Options = {
   locale: string;
@@ -48,7 +44,7 @@ type Options = {
 export async function pageMetadata(o: Options): Promise<Metadata> {
   const canonical = o.canonicalPath ?? o.path;
   const fullTitle = o.absoluteTitle ?? `${o.title} | ${o.siteName}`;
-  const image = await getOgImage();
+  const image = ogImage;
   const alternateLocales = routing.locales.filter((l) => l !== o.locale);
 
   return {

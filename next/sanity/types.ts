@@ -487,11 +487,6 @@ export type UiStringsQueryResult = {
   }> | null;
 } | null;
 
-// Source: ../next/sanity/queries.ts
-// Variable: ogImageQuery
-// Query: *[_type == "project" && defined(cover.asset)] | order(publishedAt desc)[0].cover.asset->url
-export type OgImageQueryResult = string | null;
-
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -500,7 +495,6 @@ declare global {
     '*[_type == "post"] | order(publishedAt desc){\n  _id,\n  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n  "slug": slug.current,\n  publishedAt,\n  "cover": cover.asset->url\n}': PostsQueryResult;
     '*[_type == "project"] | order(publishedAt desc){\n  _id,\n  "title": select($locale == "uk" && defined(title_uk) => title_uk, title),\n  "slug": slug.current,\n  publishedAt,\n  "description": select($locale == "uk" && count(description_uk) > 0 => description_uk, description),\n  "cover": cover.asset->url,\n  tools[]->{ _id, "name": select($locale == "uk" && defined(name_uk) => name_uk, name), "logo": logo.asset->url, width, height, tile },\n  link\n}': ProjectsQueryResult;
     '*[_type == "uiStrings" && _id == "uiStrings"][0]{ strings[]{ key, en, uk } }': UiStringsQueryResult;
-    '*[_type == "project" && defined(cover.asset)] | order(publishedAt desc)[0].cover.asset->url': OgImageQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

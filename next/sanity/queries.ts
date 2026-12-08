@@ -45,8 +45,3 @@ export const projectsQuery = defineQuery(`*[_type == "project"] | order(publishe
 export const uiStringsQuery = defineQuery(
   `*[_type == "uiStrings" && _id == "uiStrings"][0]{ strings[]{ key, en, uk } }`,
 );
-
-/** Newest project cover: the default Open Graph image. */
-export const ogImageQuery = defineQuery(
-  `*[_type == "project" && defined(cover.asset)] | order(publishedAt desc)[0].cover.asset->url`,
-);
