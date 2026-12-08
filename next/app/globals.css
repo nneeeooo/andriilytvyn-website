@@ -3,8 +3,6 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  /* Logo face: Stretch Pro for Latin, Dela Gothic One for the Cyrillic it lacks (per-glyph fallback). */
-  --font-logo: var(--font-stretch-pro), var(--font-dela-gothic);
 }
 
 /* Room for the portfolio tabs and round side buttons in the margins around the 90rem column. */
@@ -48,4 +46,9 @@ body {
 /* Images can't be dragged (Chromium/Safari; NoImageDrag covers Firefox). */
 img {
   -webkit-user-drag: none;
+}
+
+/* Logo face: Stretch Pro for Latin, Dela Gothic One for the Cyrillic it lacks (per-glyph fallback). */
+.font-logo {
+  font-family: var(--font-stretch-pro), var(--font-dela-gothic);
 }
