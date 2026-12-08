@@ -27,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="flex flex-1 flex-col justify-center gap-4.5 px-6 pt-4.5 pb-5.25 sm:py-6 sm:pr-6 sm:pl-0 md:gap-6 md:py-7.5 md:pr-8">
         <div className="flex flex-col gap-3 text-2xl leading-[1.875rem] md:leading-7">
-          <h2 className="font-semibold text-white select-text">{project.title}</h2>
+          <h2 className="line-clamp-1 font-semibold text-white select-text">{project.title}</h2>
           {/* One text block (lines kept via pre-line) so line-clamp can end the 3rd line with "…";
               separate <p> blocks get cut without it. */}
           <p className="line-clamp-3 font-medium whitespace-pre-line text-white/50 select-text">
