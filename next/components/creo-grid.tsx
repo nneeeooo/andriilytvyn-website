@@ -4,6 +4,7 @@ import Image, { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import { preload } from "react-dom";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { track } from "./analytics";
 import { usePortfolioSort } from "./portfolio-sort";
 import { ScrollCorners } from "./scroll-corners";
 import type { CreosQueryResult } from "@/sanity/types";
@@ -128,7 +129,13 @@ function CreoMedia({
       <button
         type="button"
         aria-label={t(src ? "play" : "view", { title: creo.title ?? t(src ? "video" : "image") })}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          track("select_content", {
+            content_type: src ? "video" : "image",
+            creo_title: creo.title ?? undefined,
+          });
+        }}
         onPointerEnter={preloadFull}
         onFocus={preloadFull}
         className="block w-full cursor-pointer"
