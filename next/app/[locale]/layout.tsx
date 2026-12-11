@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import "../globals.css";
+import { Analytics } from "@/components/analytics";
 import { PageShell } from "@/components/page-shell";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/i18n/seo";
@@ -62,6 +63,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
     >
       <body className="min-h-full flex flex-col select-none">
         <NextIntlClientProvider>
+          {/* Before the page in the DOM: keyboard and screen-reader users reach the consent banner first. */}
+          <Analytics />
           <PageShell>{children}</PageShell>
         </NextIntlClientProvider>
       </body>

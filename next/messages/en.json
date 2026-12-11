@@ -9,7 +9,7 @@
       "projects": "Side projects by Andrii Lytvyn: client websites, a Word add-in, a Windows image converter and desktop widgets, built with Next.js, Rust, C# and Sanity.",
       "blog": "Blog by Andrii Lytvyn about AI video, prompting and motion design for performance ads, with guides for designers.",
       "resume": "Resume of Andrii Lytvyn, marketing motion designer: experience in performance video ads, AI video pipelines and localization, skills and tools.",
-      "privacy": "Privacy policy of andriilytvyn.pp.ua: no tracking or cookies, which third-party services load (Vimeo, Sanity), and your rights under the GDPR.",
+      "privacy": "Privacy policy of andriilytvyn.pp.ua: Google Analytics only with your consent, which third-party services load (Vimeo, Sanity, Google), and your rights under the GDPR.",
       "copyright": "Copyright notice for andriilytvyn.pp.ua: who owns the content, how third-party material is handled and how to request its removal."
     }
   },
@@ -38,6 +38,13 @@
     "copyright": "Copyright © 2026 Andrii Lytvyn",
     "copyrightNotice": "Copyright notice",
     "privacy": "Privacy Policy"
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "I use Google Analytics to see which pages people visit. It sets cookies only if you allow it. <link>Privacy Policy</link>",
+    "accept": "Allow",
+    "decline": "Decline",
+    "settings": "Cookie settings"
   },
   "list": {
     "search": "Search",
@@ -97,13 +104,14 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "effective": "Effective date: November 30, 2026",
+    "effective": "Effective date: December 11, 2026",
     "s1Title": "1. Data controller",
     "s1": "This website is operated by Andrii Lytvyn (“I”, “me”), who is responsible for any personal data processed through it. Contact: <mail>{email}</mail>.",
     "s2Title": "2. Data collected",
-    "s2": "The website does not require registration, contains no contact forms and does not use analytics or advertising cookies. I do not collect, sell or share personal data.",
+    "s2": "The website does not require registration, contains no contact forms and does not use advertising cookies. Analytics cookies are set only if you allow them (see section 3). I do not sell personal data.",
     "s3Title": "3. Third-party services",
     "s3": "Videos are embedded from Vimeo and load only when you choose to play them, with Vimeo's “do not track” setting enabled. Vimeo's processing is governed by its <vimeo>privacy policy</vimeo>. Images are delivered by Sanity's content delivery network. The hosting provider may process IP addresses in server logs for security and operational purposes.",
+    "s3Analytics": "If you allow analytics in the cookie banner, the website loads Google Analytics 4, provided by Google Ireland Limited. It sets cookies (_ga, _ga_*) and collects usage data such as pages visited, device, browser and approximate location, so I can see how the website is used. Google Analytics 4 does not store IP addresses. Data is kept for up to 14 months and may be transferred to the United States under the EU–US Data Privacy Framework. The legal basis is your consent, which you can withdraw at any time via “Cookie settings” at the bottom of every page. Google's processing is governed by its <google>privacy policy</google>.",
     "s4Title": "4. Your rights",
     "s4": "Subject to applicable law, including the GDPR, you may request access to, correction of or deletion of personal data concerning you, and you may lodge a complaint with a supervisory authority. Requests may be sent to the email address above.",
     "s5Title": "5. Changes",

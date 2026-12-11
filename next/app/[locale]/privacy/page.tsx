@@ -50,6 +50,15 @@ export default async function PrivacyPolicyPage({ params }: PageProps<"/[locale]
             ),
           })}
         </p>
+        <p>
+          {t.rich("s3Analytics", {
+            google: (chunks) => (
+              <a href="https://policies.google.com/privacy" className={linkClass}>
+                {chunks}
+              </a>
+            ),
+          })}
+        </p>
       </LegalSection>
       <LegalSection title={t("s4Title")}>
         <p>{t("s4")}</p>
