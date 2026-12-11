@@ -174,13 +174,8 @@ export function CookieSettings({ className }: { className?: string }) {
   const t = useTranslations("consent");
   if (!gaId) return null;
   return (
-    <>
-      <span aria-hidden className="max-md:hidden">
-        ·
-      </span>
-      <button type="button" className={className} onClick={() => setChoice(null)}>
-        {t("settings")}
-      </button>
-    </>
+    <button type="button" className={className} onClick={() => setChoice(null)}>
+      {t("settings")}
+    </button>
   );
 }
