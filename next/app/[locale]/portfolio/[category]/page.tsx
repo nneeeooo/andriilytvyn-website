@@ -15,8 +15,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/portfolio/[category]">): Promise<Metadata> {
   const { locale, category } = await params;
   if (!categories.some((c) => c.slug === category)) notFound();
-  const [nav, cat, meta] = await Promise.all([
-    getTranslations({ locale, namespace: "nav" }),
+  const [cat, meta] = await Promise.all([
     getTranslations({ locale, namespace: "categories" }),
     getTranslations({ locale, namespace: "meta" }),
   ]);
@@ -26,7 +25,7 @@ export async function generateMetadata({
     path: `/portfolio/${category}`,
     // The first category is the same page as /portfolio: that URL is the canonical one.
     canonicalPath: category === categories[0].slug ? "/portfolio" : undefined,
-    title: `${label} — ${nav("portfolio")}`,
+    title: meta(`categoryTitles.${category as CategorySlug}`),
     description: meta("pages.portfolio", { category: label }),
     siteName: meta("siteName"),
   });

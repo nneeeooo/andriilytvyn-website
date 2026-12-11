@@ -11,6 +11,13 @@
       "resume": "Resume of Andrii Lytvyn, marketing motion designer: experience in performance video ads, AI video pipelines and localization, skills and tools.",
       "privacy": "Privacy policy of andriilytvyn.pp.ua: Google Analytics only with your consent, which third-party services load (Vimeo, Sanity, Google), and your rights under the GDPR.",
       "copyright": "Copyright notice for andriilytvyn.pp.ua: who owns the content, how third-party material is handled and how to request its removal."
+    },
+    "categoryTitles": {
+      "posters": "Poster Design Portfolio",
+      "ai-video": "AI Video Ads Portfolio",
+      "static-creo": "Static Ad Creatives Portfolio",
+      "ai-images": "AI Image Generation Portfolio",
+      "stickers": "Sticker Design Portfolio"
     }
   },
   "nav": {

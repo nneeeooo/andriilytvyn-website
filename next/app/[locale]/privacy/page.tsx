@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalSection, linkClass, mailRich } from "@/components/legal";
+import { breadcrumbs, JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/i18n/seo";
 import { panel } from "@/components/tools-panel";
 
@@ -25,11 +26,20 @@ export default async function PrivacyPolicyPage({ params }: PageProps<"/[locale]
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("privacy");
+  const nav = await getTranslations("nav");
 
   return (
     <article
       className={`select-text flex flex-col gap-10 ${panel} text-2xl leading-7 font-medium text-[#f8f8f8]/80`}
     >
+      <JsonLd
+        graph={[
+          breadcrumbs(locale, [
+            [nav("home"), "/"],
+            [t("title"), "/privacy"],
+          ]),
+        ]}
+      />
       <header className="flex flex-col gap-4">
         <h1 className="text-5xl leading-none font-semibold text-[#f8f8f8]">{t("title")}</h1>
         <p className="text-white/50">{t("effective")}</p>

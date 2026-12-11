@@ -3,9 +3,12 @@ import { Suspense } from "react";
 import { categories, type CategorySlug } from "./categories";
 import { ActiveCategoryNav, CategoryNav } from "./category-nav";
 import { CreoGrid } from "./creo-grid";
+import { breadcrumbs, collectionPage, JsonLd, personId } from "./json-ld";
 import { PortfolioSortButton, PortfolioSortProvider } from "./portfolio-sort";
+import { vimeoSrc } from "./vimeo";
 import { sanityFetch } from "@/sanity/fetch";
 import { creosQuery } from "@/sanity/queries";
+import type { CreosQueryResult } from "@/sanity/types";
 
 export { categories, type CategorySlug } from "./categories";
 
@@ -50,15 +53,66 @@ export function PortfolioFrame({ children }: { children: React.ReactNode }) {
 export async function PortfolioGrid({ category }: { category: CategorySlug }) {
   const current = categories.find((c) => c.slug === category) ?? categories[0];
   const locale = await getLocale();
-  const label = (await getTranslations("categories"))(current.slug);
+  const t = await getTranslations();
+  const label = t(`categories.${current.slug}`);
   const creos = await sanityFetch(creosQuery, { category: current.slug, locale });
+  // The first category lives at /portfolio (its canonical URL).
+  const path = current === categories[0] ? "/portfolio" : `/portfolio/${current.slug}`;
+  const portfolio = t("nav.portfolio");
+  const trail: [string, string][] = [
+    [t("nav.home"), "/"],
+    [portfolio, "/portfolio"],
+  ];
+  if (path !== "/portfolio") trail.push([label, path]);
   return (
-    <CreoGrid
-      key={current.slug}
-      creos={creos}
-      label={label}
-      columns={current.columns}
-      phoneColumns={"phoneColumns" in current ? current.phoneColumns : undefined}
-    />
+    <>
+      <JsonLd
+        graph={[
+          collectionPage({
+            locale,
+            path,
+            name: t(`meta.categoryTitles.${current.slug}`),
+            description: t("meta.pages.portfolio", { category: label }),
+            items: creos.map((creo, i) => creoNode(creo, creo.title || `${label} ${i + 1}`)),
+          }),
+          breadcrumbs(locale, trail),
+        ]}
+      />
+      <CreoGrid
+        key={current.slug}
+        creos={creos}
+        label={label}
+        columns={current.columns}
+        phoneColumns={"phoneColumns" in current ? current.phoneColumns : undefined}
+      />
+    </>
   );
+}
+
+/** A creo as schema.org: VideoObject (Vimeo) or ImageObject, both eligible for Google video / image results. */
+function creoNode(creo: CreosQueryResult[number], name: string) {
+  const common = {
+    name,
+    creator: { "@id": personId },
+    creditText: "Andrii Lytvyn",
+    ...(creo.publishedAt && { datePublished: creo.publishedAt }),
+  };
+  const player = vimeoSrc(creo.vimeo);
+  if (player) {
+    return {
+      "@type": "VideoObject",
+      ...common,
+      description: name,
+      thumbnailUrl: creo.image,
+      uploadDate: creo.publishedAt,
+      embedUrl: player,
+    };
+  }
+  return {
+    "@type": "ImageObject",
+    ...common,
+    contentUrl: creo.image,
+    width: creo.width,
+    height: creo.height,
+  };
 }

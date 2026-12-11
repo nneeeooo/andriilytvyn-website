@@ -32,6 +32,10 @@ Installed now:
 | Images                    | Sanity CDN via global `next/image` loader `next/sanity/image-loader.ts`; icons/logos `unoptimized`                                                                                                                                                                                                                                    |
 | Analytics                 | GA4 via `@next/third-parties/google` in `next/components/analytics.tsx`: Consent Mode v2 basic (gtag.js loads only after Allow), banner + footer "Cookie settings". Off unless `NEXT_PUBLIC_GA_ID` is set. Custom events: `track()` or a `data-event` / `data-event-source` attribute on links; new params need a GA custom dimension |
 
+SEO: `pageMetadata()` in `next/i18n/seo.ts` (title, canonical, hreflang, Open Graph). Structured data: `JsonLd` +
+builders in `next/components/json-ld.tsx`; every node links to one Person / WebSite by `@id`. Sitemap (`next/app/sitemap.ts`)
+lists portfolio images and Vimeo videos. Portfolio page titles: `meta.categoryTitles.*` (search keywords, not UI labels).
+
 All content (profile, tool logos, creos, posts, projects) comes from Sanity. `next/public` holds only UI assets
 (icons, logo, background, pig). Portfolio category list lives in code (`components/portfolio.tsx`) and must match the
 `creo.category` options in `sanity/schemaTypes/creo.ts`.

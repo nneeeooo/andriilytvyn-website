@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Pig, pigs } from "@/components/pig";
 import { ToolsPanel } from "@/components/tools-panel";
 import { Link } from "@/i18n/navigation";
+import { JsonLd, personId, websiteId } from "@/components/json-ld";
 import { localizedUrl, pageMetadata, siteUrl } from "@/i18n/seo";
 import { sanityFetch } from "@/sanity/fetch";
 import { profileQuery } from "@/sanity/queries";
@@ -46,36 +47,62 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const t = await getTranslations();
   const profile = await sanityFetch(profileQuery, { locale });
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        url: localizedUrl(locale, "/"),
-        name: t("meta.siteName"),
-        inLanguage: locale,
+  const url = localizedUrl(locale, "/");
+  // ProfilePage + Person: Google's format for a personal site; it can show the name, role and
+  // profiles next to the result. WebSite gives the result the site name instead of the bare domain.
+  const graph = [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: siteUrl,
+      name: t("meta.siteName"),
+      alternateName: ["Andrii Lytvyn", "Андрій Литвин", "andriilytvyn.pp.ua"],
+      inLanguage: ["en", "uk"],
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${url}#page`,
+      url,
+      name: t("meta.title"),
+      description: t("meta.description"),
+      inLanguage: locale,
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: profile?.name ?? t("meta.siteName"),
+      alternateName: ["Andrii Lytvyn", "Андрій Литвин", "nneeeooo"],
+      jobTitle: t("meta.jobTitle"),
+      description: t("meta.description"),
+      url: siteUrl,
+      sameAs: [profile?.linkedin, "https://github.com/nneeeooo"].filter(Boolean),
+      homeLocation: {
+        "@type": "Place",
+        address: { "@type": "PostalAddress", addressLocality: "Lviv", addressCountry: "UA" },
       },
-      {
-        "@type": "Person",
-        "@id": `${siteUrl}/#person`,
-        name: t("meta.siteName"),
-        jobTitle: t("meta.jobTitle"),
-        url: siteUrl,
-        sameAs: [profile?.linkedin, "https://github.com/nneeeooo"].filter(Boolean),
-        knowsLanguage: ["en", "uk"],
-      },
-    ],
-  };
+      knowsLanguage: ["en", "uk"],
+      // Search topics this person should be found for (English, as most searches are).
+      knowsAbout: [
+        "Motion design",
+        "Performance video ads",
+        "Static ad creatives",
+        "AI video generation",
+        "AI image generation",
+        "Poster design",
+        "Sticker design",
+        "Video localization",
+        "Graphic design",
+      ],
+    },
+  ];
 
   return (
     <div className="flex flex-col md:flex-row md:items-start md:justify-between md:gap-10 md:pt-[1.875rem]">
       <div className="flex flex-col gap-9 md:w-[39.5rem] md:shrink-0 md:gap-16">
-        <script
-          type="application/ld+json"
-          // `<` escaped so the JSON can never close the script tag.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }}
-        />
+        <JsonLd graph={graph} />
         <h1 className="sr-only">{profile?.name ?? t("meta.title")}</h1>
         <div className="flex flex-col gap-6 md:gap-9">
           <div className="flex flex-col gap-7.5 select-text text-2xl leading-[1.875rem] font-medium text-[#f8f8f8] md:gap-7 md:leading-7">

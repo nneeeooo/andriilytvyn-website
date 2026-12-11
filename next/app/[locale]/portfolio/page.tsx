@@ -7,8 +7,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/portfolio">): Promise<Metadata> {
   const { locale } = await params;
-  const [nav, cat, meta] = await Promise.all([
-    getTranslations({ locale, namespace: "nav" }),
+  const [cat, meta] = await Promise.all([
     getTranslations({ locale, namespace: "categories" }),
     getTranslations({ locale, namespace: "meta" }),
   ]);
@@ -16,7 +15,8 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     path: "/portfolio",
-    title: `${category} — ${nav("portfolio")}`,
+    // Keyword title ("Poster Design Portfolio"): what people search, so it ranks and gets clicked.
+    title: meta(`categoryTitles.${categories[0].slug}`),
     description: meta("pages.portfolio", { category }),
     siteName: meta("siteName"),
   });
