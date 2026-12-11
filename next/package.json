@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@next/third-parties": "16.4.6",
     "@sanity/client": "^8.17.0",
     "@sanity/image-url": "^2.2.0",
     "next": "16.4.6",
