@@ -36,6 +36,27 @@ if (gaId && typeof window !== "undefined") {
     ad_personalization: "denied",
     analytics_storage: choice === "granted" ? "granted" : "denied",
   });
+  // Capture phase: runs before the link navigates away.
+  document.addEventListener("click", onLinkClick, true);
+}
+
+/**
+ * Sends a GA4 event, only once the visitor has allowed analytics. Params need a matching custom dimension in
+ * GA (Admin > Custom definitions) to show up in reports: `source`, `content_type`, `creo_title`.
+ */
+export function track(name: string, params?: Record<string, string | undefined>) {
+  if (choice === "granted") gtag("event", name, params);
+}
+
+/**
+ * Links with `data-event` (plus every mailto: link, as `contact_click`) send that event on click, with
+ * `data-event-source` as `source`. A data attribute works in Server Components, where onClick can't.
+ */
+function onLinkClick(e: MouseEvent) {
+  const link = e.target instanceof Element ? e.target.closest("a") : null;
+  if (!link) return;
+  const name = link.dataset.event ?? (link.protocol === "mailto:" ? "contact_click" : undefined);
+  if (name) track(name, { link_url: link.href, source: link.dataset.eventSource });
 }
 
 function setChoice(next: Choice | null) {

@@ -17,6 +17,9 @@ type Props = {
   iconSize: number;
   variant: keyof typeof variants;
   children: React.ReactNode;
+  /** GA event sent on click (see components/analytics.tsx), with `eventSource` as its `source` param. */
+  event?: string;
+  eventSource?: string;
 };
 
 export function ButtonLink({
@@ -26,7 +29,10 @@ export function ButtonLink({
   variant,
   className: extra = "",
   children,
+  event,
+  eventSource,
 }: Props) {
+  const tracking = { "data-event": event, "data-event-source": eventSource };
   const className = `${extra} flex w-fit items-center rounded-xl md:rounded-2xl md:px-6 md:pt-3.5 md:pb-4 text-2xl md:leading-6 font-semibold ${hoverLift} ${variants[variant]}`;
   const content = (
     <>
@@ -36,11 +42,11 @@ export function ButtonLink({
   );
 
   return href.startsWith("http") ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...tracking}>
       {content}
     </a>
   ) : (
-    <Link href={href} className={className}>
+    <Link href={href} className={className} {...tracking}>
       {content}
     </Link>
   );

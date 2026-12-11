@@ -23,6 +23,8 @@ export function PigBubble({ resume }: { resume: string }) {
   return (
     <a
       href={resume}
+      data-event="resume_click"
+      data-event-source="pig"
       target="_blank"
       rel="noopener noreferrer"
       // Pill bubble with a rounded tail (rotated square) under its left part, toward the pig's head.

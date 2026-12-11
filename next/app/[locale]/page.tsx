@@ -92,6 +92,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 icon="/icons/linkedin.svg"
                 iconSize={28}
                 variant="dark"
+                event="linkedin_click"
+                eventSource="home"
               >
                 LinkedIn
               </ButtonLink>
@@ -101,6 +103,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               icon="/icons/resume.svg"
               iconSize={30}
               variant="light"
+              event="resume_click"
+              eventSource="home"
             >
               {t("home.resume")}
             </ButtonLink>

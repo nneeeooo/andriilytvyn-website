@@ -42,6 +42,8 @@ export function ProjectCard({ project }: { project: Project }) {
             iconSize={32}
             variant="card"
             className="max-sm:w-full max-sm:justify-center"
+            event="project_link_click"
+            eventSource={project.title ?? undefined}
           >
             {t(project.link.label)}
           </ButtonLink>

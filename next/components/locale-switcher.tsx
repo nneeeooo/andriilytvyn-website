@@ -20,6 +20,8 @@ export function LocaleSwitcher({ className = "" }: { className?: string }) {
       href={pathname}
       locale={other}
       hrefLang={other}
+      data-event="language_switch"
+      data-event-source={other}
       aria-label={t("language")}
       className={`text-2xl max-md:text-[2.25rem] max-md:leading-none font-semibold text-[#f8f8f8]/70 transition-[color,translate] duration-200 hover:-translate-y-1 hover:text-[#f8f8f8] ${className}`}
     >
