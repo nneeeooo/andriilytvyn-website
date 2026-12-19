@@ -3,7 +3,7 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { hoverLift } from "./hover";
 
 /** GA4 measurement ID. Unset (dev, previews): no Google tag, no banner, no footer button. */
@@ -21,6 +21,8 @@ function gtag(..._args: unknown[]) {
 
 /** Visitor's choice for this page load; null = not asked yet (or reset via "Cookie settings"). */
 let choice: Choice | null = null;
+/** True once the visitor reopened the banner via "Cookie settings": then it shows on every page, privacy included. */
+let reopened = false;
 
 // Runs once in the browser, before any render: the consent defaults must precede gtag.js and its `config` call.
 if (gaId && typeof window !== "undefined") {
@@ -75,11 +77,14 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener(changeEvent, onChange);
 }
 
-/** undefined on the server and during hydration, so the first client render matches the HTML. */
+/**
+ * undefined on the server and during hydration, so the first client render matches the HTML. "reopened" = not
+ * chosen yet, asked for via "Cookie settings" (a change React must see even though `choice` stays null).
+ */
 function useChoice() {
   return useSyncExternalStore(
     subscribe,
-    () => choice,
+    () => (choice === null && reopened ? "reopened" : choice),
     () => undefined,
   );
 }
@@ -105,6 +110,9 @@ export function Analytics() {
 function ConsentBanner({ gaId }: { gaId: string }) {
   const t = useTranslations("consent");
   const current = useChoice();
+  const pathname = usePathname();
+  // The privacy policy the banner links to stays free of the banner, unless the visitor asked for it there.
+  const ask = current === "reopened" || (current === null && pathname !== "/privacy");
 
   function decide(next: Choice) {
     gtag("consent", "update", { analytics_storage: next });
@@ -121,12 +129,12 @@ function ConsentBanner({ gaId }: { gaId: string }) {
   return (
     <>
       {current === "granted" && <GoogleAnalytics gaId={gaId} />}
-      {current === null && (
+      {ask && (
         // Blue dim over the page until the visitor chooses. Visual only (pointer-events-none): the page, including
         // the privacy policy the banner links to, stays readable and scrollable.
         <div aria-hidden className="pointer-events-none fixed inset-0 z-60 bg-[#0e1730]/70" />
       )}
-      {current === null && (
+      {ask && (
         // Full-width white bar pinned to the bottom; content aligned to the 90rem page column.
         <section
           aria-label={t("title")}
@@ -174,7 +182,14 @@ export function CookieSettings({ className }: { className?: string }) {
   const t = useTranslations("consent");
   if (!gaId) return null;
   return (
-    <button type="button" className={className} onClick={() => setChoice(null)}>
+    <button
+      type="button"
+      className={className}
+      onClick={() => {
+        reopened = true;
+        setChoice(null);
+      }}
+    >
       {t("settings")}
     </button>
   );
